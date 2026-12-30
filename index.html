@@ -134,6 +134,15 @@
         <div id="vocab-topic-pills" class="flex flex-wrap gap-2"></div>
         <div id="vocab-search-row" class="flex flex-wrap items-center gap-2 pt-1">
           <input id="vocab-search" type="text" placeholder="Tìm từ tiếng Hàn hoặc nghĩa tiếng Việt..." oninput="renderVocabView()" class="flex-1 min-w-[200px] px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          <select id="vocab-pos-filter" onchange="renderVocabView()" class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="all">Tất cả loại từ</option>
+            <option value="n">Danh từ (명사)</option>
+            <option value="v">Động từ (동사)</option>
+            <option value="a">Tính từ (형용사)</option>
+            <option value="adv">Phó từ (부사)</option>
+            <option value="idiom">Quán dụng ngữ (관용어)</option>
+            <option value="expr">Khẩu ngữ / Mẫu câu (표현)</option>
+          </select>
           <select id="vocab-status-filter" onchange="renderVocabView()" class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
             <option value="all">Tất cả trạng thái</option>
             <option value="unmastered">Chưa thuộc</option>
@@ -224,6 +233,15 @@
           <select id="dict-topic" onchange="renderDictView()" class="px-2.5 py-2 text-xs rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
             <option value="all">Tất cả 10 chủ đề</option>
           </select>
+          <select id="dict-pos" onchange="renderDictView()" class="px-2.5 py-2 text-xs rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="all">Tất cả loại từ</option>
+            <option value="n">Danh từ (명사)</option>
+            <option value="v">Động từ (동사)</option>
+            <option value="a">Tính từ (형용사)</option>
+            <option value="adv">Phó từ (부사)</option>
+            <option value="idiom">Quán dụng ngữ (관용어)</option>
+            <option value="expr">Khẩu ngữ / Mẫu câu (표현)</option>
+          </select>
           <select id="dict-status" onchange="renderDictView()" class="px-2.5 py-2 text-xs rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
             <option value="all">Mọi trạng thái</option>
             <option value="starred">⭐ Đã gắn sao</option>
@@ -266,249 +284,249 @@ const VOCAB_TOPICS = [
     id: 'u1', unit: 1, title: 'Bài 1: Hỏi thăm tình hình & Khởi nghiệp', krTitle: '1과 근황 묻기',
     desc: 'Hỏi thăm sức khỏe, công việc bận rộn, kinh tế và mở quán/khởi nghiệp.',
     items: [
-      { id:'v101', kr:'연락이 뜸하다', vi:'ít liên lạc, thưa dần liên lạc', ex:'요즘 그 친구와 연락이 뜸해졌어요.', exVi:'Dạo này tôi ít liên lạc với người bạn đó hẳn.' },
-      { id:'v102', kr:'왕래가 뜸하다', vi:'ít qua lại thăm hỏi', ex:'이웃인데 왕래가 뜸한 편이에요.', exVi:'Là hàng xóm nhưng cũng ít qua lại.' },
-      { id:'v103', kr:'잦다', vi:'thường xuyên, hay xảy ra (thường tiêu cực)', ex:'신입이라서 실수가 잦아요.', exVi:'Vì là nhân viên mới nên hay mắc lỗi.' },
-      { id:'v104', kr:'V-다시피 하다', vi:'gần như / hầu như làm gì đó', ex:'요즘 새 프로젝트 때문에 회사에서 살다시피 해요.', exVi:'Dạo này vì dự án mới nên tôi gần như ăn ngủ ở công ty.' },
-      { id:'v105', kr:'병행하다', vi:'làm song song hai việc', ex:'일과 육아를 병행하는 것은 쉽지 않아요.', exVi:'Vừa đi làm vừa nuôi con không hề dễ.' },
-      { id:'v106', kr:'막바지 준비', vi:'giai đoạn chuẩn bị nước rút cuối cùng', ex:'요즘 개업 막바지 준비를 하고 있어요.', exVi:'Dạo này tôi đang chuẩn bị khâu cuối để khai trương.' },
-      { id:'v107', kr:'예전만 못하다', vi:'không còn được như trước nữa', ex:'요즘 경기가 예전만 못해요.', exVi:'Tình hình kinh tế dạo này không được như trước.' },
-      { id:'v108', kr:'물가가 치솟다', vi:'vật giá leo thang vùn vụt', ex:'물가가 너무 치솟아서 생활이 빠듯해요.', exVi:'Vật giá leo thang quá nên sinh hoạt eo hẹp.' },
-      { id:'v109', kr:'제자리걸음을 하다', vi:'giậm chân tại chỗ, không tiến triển', ex:'그 프로젝트는 3개월째 제자리걸음을 하고 있어요.', exVi:'Dự án đó đã giậm chân tại chỗ 3 tháng nay.' },
-      { id:'v110', kr:'못지않다', vi:'không hề thua kém', ex:'이 휴대폰은 기능 면에서 아이폰 못지않아요.', exVi:'Chiếc điện thoại này về tính năng không thua kém iPhone.' },
-      { id:'v111', kr:'경쟁이 치열하다', vi:'cạnh tranh khốc liệt', ex:'강남역 근처는 카페 경쟁이 치열해요.', exVi:'Gần ga Gangnam quán cà phê cạnh tranh rất khốc liệt.' },
-      { id:'v112', kr:'겨냥하다 / 노리다', vi:'nhắm tới (đối tượng khách hàng)', ex:'20~30대 젊은 고객을 겨냥하는 게 좋아요.', exVi:'Nên nhắm tới khách hàng trẻ tuổi 20–30.' },
-      { id:'v113', kr:'고정비를 최소화하다', vi:'tối thiểu hóa chi phí cố định', ex:'초기에는 고정비를 최소화해야 해요.', exVi:'Giai đoạn đầu cần giảm tối đa chi phí cố định.' },
-      { id:'v114', kr:'정신이 없다', vi:'bận tối mắt tối mũi, quay cuồng', ex:'요즘 일이 너무 많아서 정신이 없어요.', exVi:'Dạo này nhiều việc quá nên tôi bận quay cuồng.' },
-      { id:'v115', kr:'일에 치이다', vi:'bị vùi đầu/cuốn vào công việc', ex:'요즘 일에 치여서 자신을 돌볼 시간이 없어요.', exVi:'Dạo này bị cuốn vào việc nên chẳng có thời gian chăm sóc bản thân.' },
-      { id:'v116', kr:'일이 밀리다', vi:'công việc bị tồn đọng', ex:'요즘 회사 일이 많이 밀려서 정신없이 바빠요.', exVi:'Dạo này việc công ty tồn đọng nhiều nên bận bù đầu.' },
-      { id:'v117', kr:'코앞이다', vi:'ngay trước mắt, cận kề', ex:'프로젝트 마감이 코앞이라서 매일 야근해요.', exVi:'Hạn chót dự án cận kề nên ngày nào tôi cũng tăng ca.' },
-      { id:'v118', kr:'어수선하다', vi:'bất ổn, lộn xộn, xáo trộn', ex:'요즘 회사 분위기가 어수선해요.', exVi:'Dạo này không khí trong công ty hơi bất ổn.' },
-      { id:'v119', kr:'몰리다', vi:'bị dồn dập cùng một lúc', ex:'월말만 되면 일이 한꺼번에 몰려요.', exVi:'Cứ đến cuối tháng là việc dồn đến cùng lúc.' },
-      { id:'v120', kr:'기미가 없다', vi:'không có dấu hiệu nào', ex:'그 프로젝트는 진척될 기미가 없어요.', exVi:'Dự án đó không có dấu hiệu tiến triển.' },
-      { id:'v121', kr:'차근차근', vi:'từng bước một, tuần tự', ex:'급한 일부터 해결하고 나머지는 차근차근 처리할게요.', exVi:'Giải quyết việc gấp trước rồi từ từ xử lý phần còn lại.' },
-      { id:'v122', kr:'없던 일로 하다', vi:'coi như chưa từng xảy ra', ex:'이제 와서 없던 일로 하자는 건 너무 무책임해요.', exVi:'Đến nước này mới bảo coi như chưa có gì thì thật vô trách nhiệm.' },
-      { id:'v123', kr:'빠듯하다', vi:'eo hẹp, sát nút (thời gian/tiền bạc)', ex:'오늘 회의가 연달아 있어서 시간이 좀 빠듯해요.', exVi:'Hôm nay họp liên tiếp nên thời gian hơi eo hẹp.' },
-      { id:'v124', kr:'틈틈이', vi:'tranh thủ lúc rảnh rỗi', ex:'직장 생활을 하면서도 틈틈이 실력을 갈고닦았어요.', exVi:'Dù đi làm công sở vẫn tranh thủ mài giũa tay nghề.' },
-      { id:'v125', kr:'내가 알기로는', vi:'theo như tôi biết thì...', ex:'내가 알기로는 민수는 요즘 이직 준비 중이야.', exVi:'Theo tôi biết thì dạo này Minsu đang chuẩn bị chuyển việc.' },
-      { id:'v126', kr:'겉으로 보기에는', vi:'nhìn bề ngoài thì...', ex:'이 건물은 겉으로 보기에는 낡았지만 안은 깨끗해요.', exVi:'Tòa nhà này nhìn ngoài thì cũ nhưng bên trong rất sạch.' },
+      { id:'v101', pos:'a', kr:'연락이 뜸하다', vi:'ít liên lạc, thưa dần liên lạc', ex:'요즘 그 친구와 연락이 뜸해졌어요.', exVi:'Dạo này tôi ít liên lạc với người bạn đó hẳn.' },
+      { id:'v102', pos:'a', kr:'왕래가 뜸하다', vi:'ít qua lại thăm hỏi', ex:'이웃인데 왕래가 뜸한 편이에요.', exVi:'Là hàng xóm nhưng cũng ít qua lại.' },
+      { id:'v103', pos:'a', kr:'잦다', vi:'thường xuyên, hay xảy ra (thường tiêu cực)', ex:'신입이라서 실수가 잦아요.', exVi:'Vì là nhân viên mới nên hay mắc lỗi.' },
+      { id:'v104', pos:'expr', kr:'V-다시피 하다', vi:'gần như / hầu như làm gì đó', ex:'요즘 새 프로젝트 때문에 회사에서 살다시피 해요.', exVi:'Dạo này vì dự án mới nên tôi gần như ăn ngủ ở công ty.' },
+      { id:'v105', pos:'v', kr:'병행하다', vi:'làm song song hai việc', ex:'일과 육아를 병행하는 것은 쉽지 않아요.', exVi:'Vừa đi làm vừa nuôi con không hề dễ.' },
+      { id:'v106', pos:'n', kr:'막바지 준비', vi:'giai đoạn chuẩn bị nước rút cuối cùng', ex:'요즘 개업 막바지 준비를 하고 있어요.', exVi:'Dạo này tôi đang chuẩn bị khâu cuối để khai trương.' },
+      { id:'v107', pos:'a', kr:'예전만 못하다', vi:'không còn được như trước nữa', ex:'요즘 경기가 예전만 못해요.', exVi:'Tình hình kinh tế dạo này không được như trước.' },
+      { id:'v108', pos:'v', kr:'물가가 치솟다', vi:'vật giá leo thang vùn vụt', ex:'물가가 너무 치솟아서 생활이 빠듯해요.', exVi:'Vật giá leo thang quá nên sinh hoạt eo hẹp.' },
+      { id:'v109', pos:'v', kr:'제자리걸음을 하다', vi:'giậm chân tại chỗ, không tiến triển', ex:'그 프로젝트는 3개월째 제자리걸음을 하고 있어요.', exVi:'Dự án đó đã giậm chân tại chỗ 3 tháng nay.' },
+      { id:'v110', pos:'a', kr:'못지않다', vi:'không hề thua kém', ex:'이 휴대폰은 기능 면에서 아이폰 못지않아요.', exVi:'Chiếc điện thoại này về tính năng không thua kém iPhone.' },
+      { id:'v111', pos:'a', kr:'경쟁이 치열하다', vi:'cạnh tranh khốc liệt', ex:'강남역 근처는 카페 경쟁이 치열해요.', exVi:'Gần ga Gangnam quán cà phê cạnh tranh rất khốc liệt.' },
+      { id:'v112', pos:'v', kr:'겨냥하다 / 노리다', vi:'nhắm tới (đối tượng khách hàng)', ex:'20~30대 젊은 고객을 겨냥하는 게 좋아요.', exVi:'Nên nhắm tới khách hàng trẻ tuổi 20–30.' },
+      { id:'v113', pos:'v', kr:'고정비를 최소화하다', vi:'tối thiểu hóa chi phí cố định', ex:'초기에는 고정비를 최소화해야 해요.', exVi:'Giai đoạn đầu cần giảm tối đa chi phí cố định.' },
+      { id:'v114', pos:'a', kr:'정신이 없다', vi:'bận tối mắt tối mũi, quay cuồng', ex:'요즘 일이 너무 많아서 정신이 없어요.', exVi:'Dạo này nhiều việc quá nên tôi bận quay cuồng.' },
+      { id:'v115', pos:'v', kr:'일에 치이다', vi:'bị vùi đầu/cuốn vào công việc', ex:'요즘 일에 치여서 자신을 돌볼 시간이 없어요.', exVi:'Dạo này bị cuốn vào việc nên chẳng có thời gian chăm sóc bản thân.' },
+      { id:'v116', pos:'v', kr:'일이 밀리다', vi:'công việc bị tồn đọng', ex:'요즘 회사 일이 많이 밀려서 정신없이 바빠요.', exVi:'Dạo này việc công ty tồn đọng nhiều nên bận bù đầu.' },
+      { id:'v117', pos:'n', kr:'코앞이다', vi:'ngay trước mắt, cận kề', ex:'프로젝트 마감이 코앞이라서 매일 야근해요.', exVi:'Hạn chót dự án cận kề nên ngày nào tôi cũng tăng ca.' },
+      { id:'v118', pos:'a', kr:'어수선하다', vi:'bất ổn, lộn xộn, xáo trộn', ex:'요즘 회사 분위기가 어수선해요.', exVi:'Dạo này không khí trong công ty hơi bất ổn.' },
+      { id:'v119', pos:'v', kr:'몰리다', vi:'bị dồn dập cùng một lúc', ex:'월말만 되면 일이 한꺼번에 몰려요.', exVi:'Cứ đến cuối tháng là việc dồn đến cùng lúc.' },
+      { id:'v120', pos:'a', kr:'기미가 없다', vi:'không có dấu hiệu nào', ex:'그 프로젝트는 진척될 기미가 없어요.', exVi:'Dự án đó không có dấu hiệu tiến triển.' },
+      { id:'v121', pos:'adv', kr:'차근차근', vi:'từng bước một, tuần tự', ex:'급한 일부터 해결하고 나머지는 차근차근 처리할게요.', exVi:'Giải quyết việc gấp trước rồi từ từ xử lý phần còn lại.' },
+      { id:'v122', pos:'v', kr:'없던 일로 하다', vi:'coi như chưa từng xảy ra', ex:'이제 와서 없던 일로 하자는 건 너무 무책임해요.', exVi:'Đến nước này mới bảo coi như chưa có gì thì thật vô trách nhiệm.' },
+      { id:'v123', pos:'a', kr:'빠듯하다', vi:'eo hẹp, sát nút (thời gian/tiền bạc)', ex:'오늘 회의가 연달아 있어서 시간이 좀 빠듯해요.', exVi:'Hôm nay họp liên tiếp nên thời gian hơi eo hẹp.' },
+      { id:'v124', pos:'adv', kr:'틈틈이', vi:'tranh thủ lúc rảnh rỗi', ex:'직장 생활을 하면서도 틈틈이 실력을 갈고닦았어요.', exVi:'Dù đi làm công sở vẫn tranh thủ mài giũa tay nghề.' },
+      { id:'v125', pos:'expr', kr:'내가 알기로는', vi:'theo như tôi biết thì...', ex:'내가 알기로는 민수는 요즘 이직 준비 중이야.', exVi:'Theo tôi biết thì dạo này Minsu đang chuẩn bị chuyển việc.' },
+      { id:'v126', pos:'expr', kr:'겉으로 보기에는', vi:'nhìn bề ngoài thì...', ex:'이 건물은 겉으로 보기에는 낡았지만 안은 깨끗해요.', exVi:'Tòa nhà này nhìn ngoài thì cũ nhưng bên trong rất sạch.' },
     ]
   },
   {
     id: 'u2', unit: 2, title: 'Bài 2: Công việc & Phòng ban', krTitle: '2과 업무',
     desc: 'Chức vụ, chế độ lương thưởng, chuyển việc và cơ cấu phòng ban công ty.',
     items: [
-      { id:'v201', kr:'사무직', vi:'công việc văn phòng', ex:'저는 회사에서 사무직으로 일하고 있어요.', exVi:'Tôi đang làm nhân viên văn phòng tại công ty.' },
-      { id:'v202', kr:'프리랜서', vi:'người làm việc tự do', ex:'저는 프리랜서라서 정해진 출퇴근 시간이 없어요.', exVi:'Tôi làm tự do nên không có giờ đi làm cố định.' },
-      { id:'v203', kr:'산업단지', vi:'khu công nghiệp', ex:'베트남에는 한국 기업이 입주한 산업단지가 많아요.', exVi:'Ở Việt Nam có nhiều khu công nghiệp có doanh nghiệp Hàn Quốc.' },
-      { id:'v204', kr:'업무상 / 업무 특성상', vi:'về mặt công việc / do tính chất công việc', ex:'업무 특성상 해외 출장이 잦아요.', exVi:'Do tính chất công việc nên thường xuyên công tác nước ngoài.' },
-      { id:'v205', kr:'겸하다', vi:'kiêm nhiệm, đảm nhận đồng thời', ex:'일손이 부족해서 혼자 여러 업무를 겸하고 있어요.', exVi:'Thiếu người nên một mình tôi phải kiêm nhiều việc.' },
-      { id:'v206', kr:'고용하다 / 채용하다', vi:'tuyển dụng, thuê lao động', ex:'업무량이 늘어나서 직원 두 명을 새로 채용했어요.', exVi:'Khối lượng việc tăng nên công ty tuyển thêm 2 nhân viên.' },
-      { id:'v207', kr:'고위 (관리/임원)', vi:'cấp cao (quan chức/lãnh đạo cấp cao)', ex:'고위 임원들과의 회의가 내일 오전에 예정되어 있어요.', exVi:'Cuộc họp với ban lãnh đạo cấp cao dự kiến diễn ra sáng mai.' },
-      { id:'v208', kr:'들락날락하다', vi:'ra ra vào vào liên tục', ex:'오늘 민수 씨가 왜 부장님 방을 들락날락해요?', exVi:'Hôm nay sao Minsu cứ ra ra vào vào phòng trưởng phòng thế?' },
-      { id:'v209', kr:'떠넘기다', vi:'đùn đẩy (việc khó/trách nhiệm)', ex:'회사에서 어려운 일만 나한테 떠넘겨서 스트레스받아요.', exVi:'Ở công ty họ cứ đẩy việc khó cho tôi nên rất áp lực.' },
-      { id:'v210', kr:'부임하다', vi:'nhậm chức (được điều chuyển đến)', ex:'서울 본사에서 근무하다가 부산 지사장으로 부임했어요.', exVi:'Làm ở trụ sở Seoul rồi chuyển đến nhậm chức giám đốc chi nhánh Busan.' },
-      { id:'v211', kr:'임용되다', vi:'được bổ nhiệm', ex:'새 교장이 다음 달에 임용될 예정이에요.', exVi:'Hiệu trưởng mới dự kiến được bổ nhiệm vào tháng sau.' },
-      { id:'v212', kr:'상여금', vi:'tiền thưởng', ex:'명절 상여금은 보통 언제 지급돼요?', exVi:'Tiền thưởng dịp lễ thường được chi trả khi nào?' },
-      { id:'v213', kr:'수당', vi:'tiền phụ cấp, trợ cấp', ex:'기본급은 낮지만 각종 수당이 많아서 월급이 괜찮아요.', exVi:'Lương cơ bản thấp nhưng nhiều phụ cấp nên thực nhận khá ổn.' },
-      { id:'v214', kr:'실무 경험', vi:'kinh nghiệm làm việc thực tế', ex:'저는 한국어 교육 관련 실무 경험이 5년 정도 있어요.', exVi:'Tôi có khoảng 5 năm kinh nghiệm thực tế giảng dạy tiếng Hàn.' },
-      { id:'v215', kr:'실직하다', vi:'mất việc, thất nghiệp', ex:'회사가 폐업해서 많은 직원들이 실직했어요.', exVi:'Công ty đóng cửa nên nhiều nhân viên mất việc.' },
-      { id:'v216', kr:'이직하다', vi:'chuyển việc sang công ty khác', ex:'연봉이 낮아서 다른 회사로 이직하기로 했어요.', exVi:'Lương năm thấp nên tôi quyết định chuyển công ty.' },
-      { id:'v217', kr:'정년', vi:'tuổi nghỉ hưu quy định', ex:'한국에서는 정년이 60세인 회사가 많아요.', exVi:'Ở Hàn Quốc nhiều công ty quy định tuổi nghỉ hưu là 60.' },
-      { id:'v218', kr:'진급하다 / 승진하다', vi:'thăng chức, lên cấp', ex:'입사한 지 5년 만에 진급했어요.', exVi:'Sau 5 năm vào công ty tôi đã được thăng chức.' },
-      { id:'v219', kr:'연말 결산', vi:'quyết toán cuối năm', ex:'재무팀은 예산을 편성하고 연말 결산 업무를 처리해요.', exVi:'Phòng Tài chính lập ngân sách và xử lý quyết toán cuối năm.' },
-      { id:'v220', kr:'여부 (참석/합격 여부)', vi:'việc có hay không', ex:'참석 여부는 개인의 선택이에요.', exVi:'Việc có tham dự hay không là lựa chọn cá nhân.' },
-      { id:'v221', kr:'인사팀 / 재무팀 / 영업팀', vi:'Phòng Nhân sự / Tài chính / Kinh doanh', ex:'영업팀은 고객을 발굴하고 거래처와 관계를 유지해요.', exVi:'Phòng Kinh doanh tìm kiếm khách hàng và duy trì quan hệ đối tác.' },
+      { id:'v201', pos:'n', kr:'사무직', vi:'công việc văn phòng', ex:'저는 회사에서 사무직으로 일하고 있어요.', exVi:'Tôi đang làm nhân viên văn phòng tại công ty.' },
+      { id:'v202', pos:'n', kr:'프리랜서', vi:'người làm việc tự do', ex:'저는 프리랜서라서 정해진 출퇴근 시간이 없어요.', exVi:'Tôi làm tự do nên không có giờ đi làm cố định.' },
+      { id:'v203', pos:'n', kr:'산업단지', vi:'khu công nghiệp', ex:'베트남에는 한국 기업이 입주한 산업단지가 많아요.', exVi:'Ở Việt Nam có nhiều khu công nghiệp có doanh nghiệp Hàn Quốc.' },
+      { id:'v204', pos:'n', kr:'업무상 / 업무 특성상', vi:'về mặt công việc / do tính chất công việc', ex:'업무 특성상 해외 출장이 잦아요.', exVi:'Do tính chất công việc nên thường xuyên công tác nước ngoài.' },
+      { id:'v205', pos:'v', kr:'겸하다', vi:'kiêm nhiệm, đảm nhận đồng thời', ex:'일손이 부족해서 혼자 여러 업무를 겸하고 있어요.', exVi:'Thiếu người nên một mình tôi phải kiêm nhiều việc.' },
+      { id:'v206', pos:'v', kr:'고용하다 / 채용하다', vi:'tuyển dụng, thuê lao động', ex:'업무량이 늘어나서 직원 두 명을 새로 채용했어요.', exVi:'Khối lượng việc tăng nên công ty tuyển thêm 2 nhân viên.' },
+      { id:'v207', pos:'n', kr:'고위 (관리/임원)', vi:'cấp cao (quan chức/lãnh đạo cấp cao)', ex:'고위 임원들과의 회의가 내일 오전에 예정되어 있어요.', exVi:'Cuộc họp với ban lãnh đạo cấp cao dự kiến diễn ra sáng mai.' },
+      { id:'v208', pos:'v', kr:'들락날락하다', vi:'ra ra vào vào liên tục', ex:'오늘 민수 씨가 왜 부장님 방을 들락날락해요?', exVi:'Hôm nay sao Minsu cứ ra ra vào vào phòng trưởng phòng thế?' },
+      { id:'v209', pos:'v', kr:'떠넘기다', vi:'đùn đẩy (việc khó/trách nhiệm)', ex:'회사에서 어려운 일만 나한테 떠넘겨서 스트레스받아요.', exVi:'Ở công ty họ cứ đẩy việc khó cho tôi nên rất áp lực.' },
+      { id:'v210', pos:'v', kr:'부임하다', vi:'nhậm chức (được điều chuyển đến)', ex:'서울 본사에서 근무하다가 부산 지사장으로 부임했어요.', exVi:'Làm ở trụ sở Seoul rồi chuyển đến nhậm chức giám đốc chi nhánh Busan.' },
+      { id:'v211', pos:'v', kr:'임용되다', vi:'được bổ nhiệm', ex:'새 교장이 다음 달에 임용될 예정이에요.', exVi:'Hiệu trưởng mới dự kiến được bổ nhiệm vào tháng sau.' },
+      { id:'v212', pos:'n', kr:'상여금', vi:'tiền thưởng', ex:'명절 상여금은 보통 언제 지급돼요?', exVi:'Tiền thưởng dịp lễ thường được chi trả khi nào?' },
+      { id:'v213', pos:'n', kr:'수당', vi:'tiền phụ cấp, trợ cấp', ex:'기본급은 낮지만 각종 수당이 많아서 월급이 괜찮아요.', exVi:'Lương cơ bản thấp nhưng nhiều phụ cấp nên thực nhận khá ổn.' },
+      { id:'v214', pos:'n', kr:'실무 경험', vi:'kinh nghiệm làm việc thực tế', ex:'저는 한국어 교육 관련 실무 경험이 5년 정도 있어요.', exVi:'Tôi có khoảng 5 năm kinh nghiệm thực tế giảng dạy tiếng Hàn.' },
+      { id:'v215', pos:'v', kr:'실직하다', vi:'mất việc, thất nghiệp', ex:'회사가 폐업해서 많은 직원들이 실직했어요.', exVi:'Công ty đóng cửa nên nhiều nhân viên mất việc.' },
+      { id:'v216', pos:'v', kr:'이직하다', vi:'chuyển việc sang công ty khác', ex:'연봉이 낮아서 다른 회사로 이직하기로 했어요.', exVi:'Lương năm thấp nên tôi quyết định chuyển công ty.' },
+      { id:'v217', pos:'n', kr:'정년', vi:'tuổi nghỉ hưu quy định', ex:'한국에서는 정년이 60세인 회사가 많아요.', exVi:'Ở Hàn Quốc nhiều công ty quy định tuổi nghỉ hưu là 60.' },
+      { id:'v218', pos:'v', kr:'진급하다 / 승진하다', vi:'thăng chức, lên cấp', ex:'입사한 지 5년 만에 진급했어요.', exVi:'Sau 5 năm vào công ty tôi đã được thăng chức.' },
+      { id:'v219', pos:'n', kr:'연말 결산', vi:'quyết toán cuối năm', ex:'재무팀은 예산을 편성하고 연말 결산 업무를 처리해요.', exVi:'Phòng Tài chính lập ngân sách và xử lý quyết toán cuối năm.' },
+      { id:'v220', pos:'n', kr:'여부 (참석/합격 여부)', vi:'việc có hay không', ex:'참석 여부는 개인의 선택이에요.', exVi:'Việc có tham dự hay không là lựa chọn cá nhân.' },
+      { id:'v221', pos:'n', kr:'인사팀 / 재무팀 / 영업팀', vi:'Phòng Nhân sự / Tài chính / Kinh doanh', ex:'영업팀은 고객을 발굴하고 거래처와 관계를 유지해요.', exVi:'Phòng Kinh doanh tìm kiếm khách hàng và duy trì quan hệ đối tác.' },
     ]
   },
   {
     id: 'u3', unit: 3, title: 'Bài 3: Nhà cửa & Bất động sản', krTitle: '3과 집/부동산',
     desc: 'Thuê nhà, xem phòng, sự cố nhà ở, hợp đồng và mua bán bất động sản.',
     items: [
-      { id:'v301', kr:'보증금 / 월세 / 전세', vi:'tiền đặt cọc / thuê theo tháng / thuê đặt cọc lớn', ex:'보증금은 1,000만 원이고 월세는 70만 원이에요.', exVi:'Tiền cọc 10 triệu won và tiền thuê tháng 700 nghìn won.' },
-      { id:'v302', kr:'관리비', vi:'phí quản lý', ex:'관리비에 인터넷 요금이 포함되어 있어요.', exVi:'Trong phí quản lý đã bao gồm tiền internet.' },
-      { id:'v303', kr:'입주하다', vi:'dọn vào ở', ex:'전 세입자가 먼저 나가서 바로 입주할 수 있어요.', exVi:'Người thuê trước đã chuyển đi nên có thể dọn vào ngay.' },
-      { id:'v304', kr:'세입자 / 집주인 / 중개인', vi:'người thuê nhà / chủ nhà / môi giới', ex:'계약 조건은 집주인과 협의해 보겠습니다.', exVi:'Tôi sẽ trao đổi với chủ nhà về điều kiện hợp đồng.' },
-      { id:'v305', kr:'역세권 / 수도권', vi:'khu gần ga tàu điện / khu vực thủ đô', ex:'역세권에 있는 집은 월세가 비싼 편이에요.', exVi:'Nhà ở gần ga tàu điện tiền thuê thường khá đắt.' },
-      { id:'v306', kr:'남향 / 채광이 좋다', vi:'hướng Nam / đón ánh sáng tự nhiên tốt', ex:'남향이라 햇빛이 잘 들어오고 채광이 좋아요.', exVi:'Vì hướng Nam nên nắng vào tốt và rất sáng.' },
-      { id:'v307', kr:'수납공간', vi:'không gian chứa đồ', ex:'이 집은 수납공간이 많아서 짐 정리하기 편해요.', exVi:'Nhà này nhiều chỗ để đồ nên dễ sắp xếp.' },
-      { id:'v308', kr:'층간소음 / 방음', vi:'tiếng ồn giữa các tầng / cách âm', ex:'층간소음이 심하고 방음이 잘 안 돼요.', exVi:'Tiếng ồn giữa các tầng nghiêm trọng và cách âm kém.' },
-      { id:'v309', kr:'수압 / 배수', vi:'áp lực nước / thoát nước', ex:'집을 볼 때 수압과 배수 상태를 꼭 확인하세요.', exVi:'Khi xem nhà nhớ kiểm tra áp lực nước và thoát nước.' },
-      { id:'v310', kr:'누수 / 결로', vi:'rò rỉ nước / đọng hơi nước (ẩm tường)', ex:'예전에 집에 누수 문제나 결로 문제가 있었어요?', exVi:'Trước đây nhà có từng bị rò nước hay đọng hơi ẩm không?' },
-      { id:'v311', kr:'곰팡이가 피다', vi:'nổi nấm mốc', ex:'벽에 곰팡이가 있는지 꼼꼼히 살펴보세요.', exVi:'Hãy kiểm tra kỹ xem tường có bị mốc không.' },
-      { id:'v312', kr:'도배 / 장판', vi:'dán giấy tường / trải sàn', ex:'입주하기 전에 도배하고 장판을 새로 해 주실 수 있나요?', exVi:'Trước khi dọn vào có thể dán tường và trải sàn mới không?' },
-      { id:'v313', kr:'벽지가 벗겨지다 / 들뜨다', vi:'giấy dán tường bị bong tróc / phồng rộp', ex:'벽지가 군데군데 벗겨져 있어요.', exVi:'Giấy dán tường bị bong tróc ở một vài chỗ.' },
-      { id:'v314', kr:'등기부등본', vi:'giấy chứng nhận quyền sở hữu (sổ đỏ)', ex:'등기부등본상에 법적인 문제가 없는지 확인하고 싶어요.', exVi:'Tôi muốn kiểm tra xem trên sổ nhà có vấn đề pháp lý gì không.' },
-      { id:'v315', kr:'계약금 / 잔금 / 위약금', vi:'tiền cọc hợp đồng / tiền còn lại / tiền phạt phá vỡ HĐ', ex:'계약 기간 전에 이사하면 위약금을 내야 하나요?', exVi:'Nếu chuyển đi trước hạn hợp đồng có phải đóng phí phạt không?' },
-      { id:'v316', kr:'주택담보대출 / 금리', vi:'vay thế chấp mua nhà / lãi suất', ex:'고정 금리와 변동 금리 중 어떤 것이 더 유리한가요?', exVi:'Giữa lãi suất cố định và thả nổi thì cái nào có lợi hơn?' },
-      { id:'v317', kr:'가성비가 좋다', vi:'giá hợp lý so với chất lượng', ex:'원룸보다 넓으면서도 가격이 저렴해서 가성비가 좋아요.', exVi:'Rộng hơn phòng studio mà giá rẻ nên rất đáng tiền.' },
+      { id:'v301', pos:'n', kr:'보증금 / 월세 / 전세', vi:'tiền đặt cọc / thuê theo tháng / thuê đặt cọc lớn', ex:'보증금은 1,000만 원이고 월세는 70만 원이에요.', exVi:'Tiền cọc 10 triệu won và tiền thuê tháng 700 nghìn won.' },
+      { id:'v302', pos:'n', kr:'관리비', vi:'phí quản lý', ex:'관리비에 인터넷 요금이 포함되어 있어요.', exVi:'Trong phí quản lý đã bao gồm tiền internet.' },
+      { id:'v303', pos:'v', kr:'입주하다', vi:'dọn vào ở', ex:'전 세입자가 먼저 나가서 바로 입주할 수 있어요.', exVi:'Người thuê trước đã chuyển đi nên có thể dọn vào ngay.' },
+      { id:'v304', pos:'n', kr:'세입자 / 집주인 / 중개인', vi:'người thuê nhà / chủ nhà / môi giới', ex:'계약 조건은 집주인과 협의해 보겠습니다.', exVi:'Tôi sẽ trao đổi với chủ nhà về điều kiện hợp đồng.' },
+      { id:'v305', pos:'n', kr:'역세권 / 수도권', vi:'khu gần ga tàu điện / khu vực thủ đô', ex:'역세권에 있는 집은 월세가 비싼 편이에요.', exVi:'Nhà ở gần ga tàu điện tiền thuê thường khá đắt.' },
+      { id:'v306', pos:'n', kr:'남향 / 채광이 좋다', vi:'hướng Nam / đón ánh sáng tự nhiên tốt', ex:'남향이라 햇빛이 잘 들어오고 채광이 좋아요.', exVi:'Vì hướng Nam nên nắng vào tốt và rất sáng.' },
+      { id:'v307', pos:'n', kr:'수납공간', vi:'không gian chứa đồ', ex:'이 집은 수납공간이 많아서 짐 정리하기 편해요.', exVi:'Nhà này nhiều chỗ để đồ nên dễ sắp xếp.' },
+      { id:'v308', pos:'n', kr:'층간소음 / 방음', vi:'tiếng ồn giữa các tầng / cách âm', ex:'층간소음이 심하고 방음이 잘 안 돼요.', exVi:'Tiếng ồn giữa các tầng nghiêm trọng và cách âm kém.' },
+      { id:'v309', pos:'n', kr:'수압 / 배수', vi:'áp lực nước / thoát nước', ex:'집을 볼 때 수압과 배수 상태를 꼭 확인하세요.', exVi:'Khi xem nhà nhớ kiểm tra áp lực nước và thoát nước.' },
+      { id:'v310', pos:'n', kr:'누수 / 결로', vi:'rò rỉ nước / đọng hơi nước (ẩm tường)', ex:'예전에 집에 누수 문제나 결로 문제가 있었어요?', exVi:'Trước đây nhà có từng bị rò nước hay đọng hơi ẩm không?' },
+      { id:'v311', pos:'v', kr:'곰팡이가 피다', vi:'nổi nấm mốc', ex:'벽에 곰팡이가 있는지 꼼꼼히 살펴보세요.', exVi:'Hãy kiểm tra kỹ xem tường có bị mốc không.' },
+      { id:'v312', pos:'n', kr:'도배 / 장판', vi:'dán giấy tường / trải sàn', ex:'입주하기 전에 도배하고 장판을 새로 해 주실 수 있나요?', exVi:'Trước khi dọn vào có thể dán tường và trải sàn mới không?' },
+      { id:'v313', pos:'v', kr:'벽지가 벗겨지다 / 들뜨다', vi:'giấy dán tường bị bong tróc / phồng rộp', ex:'벽지가 군데군데 벗겨져 있어요.', exVi:'Giấy dán tường bị bong tróc ở một vài chỗ.' },
+      { id:'v314', pos:'n', kr:'등기부등본', vi:'giấy chứng nhận quyền sở hữu (sổ đỏ)', ex:'등기부등본상에 법적인 문제가 없는지 확인하고 싶어요.', exVi:'Tôi muốn kiểm tra xem trên sổ nhà có vấn đề pháp lý gì không.' },
+      { id:'v315', pos:'n', kr:'계약금 / 잔금 / 위약금', vi:'tiền cọc hợp đồng / tiền còn lại / tiền phạt phá vỡ HĐ', ex:'계약 기간 전에 이사하면 위약금을 내야 하나요?', exVi:'Nếu chuyển đi trước hạn hợp đồng có phải đóng phí phạt không?' },
+      { id:'v316', pos:'n', kr:'주택담보대출 / 금리', vi:'vay thế chấp mua nhà / lãi suất', ex:'고정 금리와 변동 금리 중 어떤 것이 더 유리한가요?', exVi:'Giữa lãi suất cố định và thả nổi thì cái nào có lợi hơn?' },
+      { id:'v317', pos:'a', kr:'가성비가 좋다', vi:'giá hợp lý so với chất lượng', ex:'원룸보다 넓으면서도 가격이 저렴해서 가성비가 좋아요.', exVi:'Rộng hơn phòng studio mà giá rẻ nên rất đáng tiền.' },
     ]
   },
   {
     id: 'u4a', unit: 4, title: 'Bài 4A: Quán dụng ngữ (Tay–Mắt–Chân)', krTitle: '4과 관용어',
     desc: 'Các thành ngữ cơ thể xuất hiện dày đặc trong giao tiếp & công sở.',
     items: [
-      { id:'v401', kr:'손꼽아 기다리다', vi:'mong ngóng từng ngày', ex:'다음 달에 있는 여행을 손꼽아 기다리고 있어요.', exVi:'Tôi đang mong ngóng chuyến du lịch tháng sau từng ngày.' },
-      { id:'v402', kr:'손꼽히다', vi:'đứng top đầu, đếm trên đầu ngón tay', ex:'이 식당은 서울에서 손꼽히는 맛집이에요.', exVi:'Quán này là quán ngon top đầu ở Seoul.' },
-      { id:'v403', kr:'손을 빌리다', vi:'mượn tay, nhờ vả giúp sức', ex:'일이 너무 많아서 동료의 손을 빌렸어요.', exVi:'Việc nhiều quá nên tôi đã nhờ đồng nghiệp giúp một tay.' },
-      { id:'v404', kr:'일손이 모자라다', vi:'thiếu nhân lực, thiếu người làm', ex:'직원 두 명이 그만두는 바람에 일손이 모자라요.', exVi:'Vì hai nhân viên nghỉ nên đang thiếu người làm.' },
-      { id:'v405', kr:'손이 크다 / 통이 크다', vi:'rộng tay, hào phóng (nấu/chi nhiều)', ex:'우리 엄마는 손이 커서 항상 음식을 넉넉하게 만들어요.', exVi:'Mẹ tôi nấu ăn rộng tay nên lúc nào cũng làm rất dư dả.' },
-      { id:'v406', kr:'손이 많이 가다', vi:'tốn công sức, cầu kỳ nhiều công đoạn', ex:'이 음식은 맛있지만 조리 과정이 복잡해서 손이 많이 가요.', exVi:'Món này ngon nhưng chế biến cầu kỳ, tốn công.' },
-      { id:'v407', kr:'손을 떼다', vi:'rút tay khỏi, không tham gia nữa', ex:'저는 그 프로젝트에서 손을 뗐어요.', exVi:'Tôi đã rút khỏi dự án đó rồi.' },
-      { id:'v408', kr:'손발이 맞다', vi:'phối hợp ăn ý', ex:'세 부서가 손발이 맞아야 일이 순조롭게 돌아가요.', exVi:'Ba phòng ban phối hợp ăn ý thì công việc mới trôi chảy.' },
-      { id:'v409', kr:'눈에 익다 / 낯이 익다', vi:'quen mắt / quen mặt', ex:'저 사람이 누구죠? 어디서 본 듯이 낯이 익어요.', exVi:'Người kia là ai nhỉ? Trông quen mặt như từng gặp ở đâu rồi.' },
-      { id:'v410', kr:'손에 익다 / 입에 붙다', vi:'quen tay / quen miệng', ex:'이 표현은 많이 쓰다 보니까 이제 입에 붙었어요.', exVi:'Cách diễn đạt này dùng nhiều quá nên giờ quen miệng rồi.' },
-      { id:'v411', kr:'발이 넓다', vi:'quen biết rộng, quan hệ rộng', ex:'그분은 이 업계에서 발이 넓기로 유명해요.', exVi:'Người đó nổi tiếng quen biết rộng trong ngành này.' },
-      { id:'v412', kr:'입이 가볍다 / 귀가 얇다', vi:'nhẹ miệng (hay lộ chuyện) / nhẹ dạ cả tin', ex:'입이 가벼운 사람한테는 비밀을 말하지 마세요.', exVi:'Đừng kể bí mật cho người không giữ được mồm miệng.' },
+      { id:'v401', pos:'idiom', kr:'손꼽아 기다리다', vi:'mong ngóng từng ngày', ex:'다음 달에 있는 여행을 손꼽아 기다리고 있어요.', exVi:'Tôi đang mong ngóng chuyến du lịch tháng sau từng ngày.' },
+      { id:'v402', pos:'idiom', kr:'손꼽히다', vi:'đứng top đầu, đếm trên đầu ngón tay', ex:'이 식당은 서울에서 손꼽히는 맛집이에요.', exVi:'Quán này là quán ngon top đầu ở Seoul.' },
+      { id:'v403', pos:'idiom', kr:'손을 빌리다', vi:'mượn tay, nhờ vả giúp sức', ex:'일이 너무 많아서 동료의 손을 빌렸어요.', exVi:'Việc nhiều quá nên tôi đã nhờ đồng nghiệp giúp một tay.' },
+      { id:'v404', pos:'idiom', kr:'일손이 모자라다', vi:'thiếu nhân lực, thiếu người làm', ex:'직원 두 명이 그만두는 바람에 일손이 모자라요.', exVi:'Vì hai nhân viên nghỉ nên đang thiếu người làm.' },
+      { id:'v405', pos:'idiom', kr:'손이 크다 / 통이 크다', vi:'rộng tay, hào phóng (nấu/chi nhiều)', ex:'우리 엄마는 손이 커서 항상 음식을 넉넉하게 만들어요.', exVi:'Mẹ tôi nấu ăn rộng tay nên lúc nào cũng làm rất dư dả.' },
+      { id:'v406', pos:'idiom', kr:'손이 많이 가다', vi:'tốn công sức, cầu kỳ nhiều công đoạn', ex:'이 음식은 맛있지만 조리 과정이 복잡해서 손이 많이 가요.', exVi:'Món này ngon nhưng chế biến cầu kỳ, tốn công.' },
+      { id:'v407', pos:'idiom', kr:'손을 떼다', vi:'rút tay khỏi, không tham gia nữa', ex:'저는 그 프로젝트에서 손을 뗐어요.', exVi:'Tôi đã rút khỏi dự án đó rồi.' },
+      { id:'v408', pos:'idiom', kr:'손발이 맞다', vi:'phối hợp ăn ý', ex:'세 부서가 손발이 맞아야 일이 순조롭게 돌아가요.', exVi:'Ba phòng ban phối hợp ăn ý thì công việc mới trôi chảy.' },
+      { id:'v409', pos:'idiom', kr:'눈에 익다 / 낯이 익다', vi:'quen mắt / quen mặt', ex:'저 사람이 누구죠? 어디서 본 듯이 낯이 익어요.', exVi:'Người kia là ai nhỉ? Trông quen mặt như từng gặp ở đâu rồi.' },
+      { id:'v410', pos:'idiom', kr:'손에 익다 / 입에 붙다', vi:'quen tay / quen miệng', ex:'이 표현은 많이 쓰다 보니까 이제 입에 붙었어요.', exVi:'Cách diễn đạt này dùng nhiều quá nên giờ quen miệng rồi.' },
+      { id:'v411', pos:'idiom', kr:'발이 넓다', vi:'quen biết rộng, quan hệ rộng', ex:'그분은 이 업계에서 발이 넓기로 유명해요.', exVi:'Người đó nổi tiếng quen biết rộng trong ngành này.' },
+      { id:'v412', pos:'idiom', kr:'입이 가볍다 / 귀가 얇다', vi:'nhẹ miệng (hay lộ chuyện) / nhẹ dạ cả tin', ex:'입이 가벼운 사람한테는 비밀을 말하지 마세요.', exVi:'Đừng kể bí mật cho người không giữ được mồm miệng.' },
     ]
   },
   {
     id: 'u4b', unit: 4, title: 'Bài 4B: Kinh doanh & Xuất nhập khẩu', krTitle: '4과 비즈니스·무역',
     desc: 'Thuật ngữ giao dịch B2B, sản xuất, phân phối, báo giá và giao hàng.',
     items: [
-      { id:'v421', kr:'주업종 / 부업종', vi:'ngành kinh doanh chính / phụ', ex:'귀사의 주업종은 무엇입니까?', exVi:'Ngành kinh doanh chính của quý công ty là gì?' },
-      { id:'v422', kr:'유통망 / 유통 채널', vi:'mạng lưới phân phối / kênh phân phối', ex:'귀사는 현재 어떤 유통망을 이용하고 계십니까?', exVi:'Quý công ty hiện đang dùng mạng lưới phân phối nào?' },
-      { id:'v423', kr:'입점하다', vi:'lên kệ, có mặt tại chuỗi bán lẻ', ex:'저희 제품은 전국 1,500개 이상의 마트에 입점해 있어요.', exVi:'Sản phẩm chúng tôi đã có mặt tại hơn 1.500 siêu thị toàn quốc.' },
-      { id:'v424', kr:'견적서 / 단가', vi:'bảng báo giá / đơn giá', ex:'협력 전에 견적서와 샘플 제품을 보내 주실 수 있을까요?', exVi:'Trước khi hợp tác anh/chị có thể gửi báo giá và hàng mẫu không?' },
-      { id:'v425', kr:'납기 / 납품일', vi:'thời hạn giao hàng / ngày giao hàng', ex:'품질과 납기 조건을 충족하는 업체를 선정합니다.', exVi:'Chọn nhà cung cấp đáp ứng điều kiện chất lượng và thời hạn giao hàng.' },
-      { id:'v426', kr:'재고 수량 / 물량', vi:'số lượng tồn kho / khối lượng lô hàng', ex:'제품 상세 정보와 재고 수량을 참고해 주세요.', exVi:'Vui lòng tham khảo thông tin chi tiết và lượng hàng tồn kho.' },
-      { id:'v427', kr:'결제 조건', vi:'điều kiện thanh toán', ex:'가격과 결제 조건에 합의되면 바로 계약하겠습니다.', exVi:'Nếu thống nhất giá và điều kiện thanh toán sẽ ký hợp đồng ngay.' },
-      { id:'v428', kr:'기준에 미달하다', vi:'không đạt tiêu chuẩn', ex:'기준에 미달하는 로트가 발견되면 바로 보고해 주세요.', exVi:'Nếu phát hiện lô hàng không đạt chuẩn vui lòng báo ngay.' },
-      { id:'v429', kr:'금형 / 재설계하다', vi:'khuôn mẫu / thiết kế lại', ex:'크기를 바꾸려면 금형을 재설계해야 해서 추가 비용이 발생해요.', exVi:'Muốn đổi kích thước phải thiết kế lại khuôn nên phát sinh chi phí.' },
-      { id:'v430', kr:'포장 규격 / 포장재', vi:'quy cách đóng gói / vật liệu bao bì', ex:'포장 단위별 수량, 중량 및 포장 규격 명세표를 주세요.', exVi:'Vui lòng cung cấp bảng kê số lượng, trọng lượng và quy cách đóng gói.' },
-      { id:'v431', kr:'구두로 합의하다', vi:'thỏa thuận miệng', ex:'지난달 화상 회의에서 기본 단가는 구두로 합의했잖아요.', exVi:'Trong họp trực tuyến tháng trước ta đã thỏa thuận miệng đơn giá cơ bản rồi mà.' },
-      { id:'v432', kr:'시장 점유율 / 입지를 넓히다', vi:'thị phần / mở rộng vị thế', ex:'동남아 일부 국가에서 약 25%의 시장 점유율을 차지하고 있어요.', exVi:'Chiếm khoảng 25% thị phần tại một số nước Đông Nam Á.' },
-      { id:'v433', kr:'상표 등록 / 자체 브랜드', vi:'đăng ký nhãn hiệu / thương hiệu riêng', ex:'베트남에서도 당사 명의로 상표 등록을 마쳤습니다.', exVi:'Chúng tôi cũng đã hoàn tất đăng ký nhãn hiệu tại Việt Nam.' },
-      { id:'v434', kr:'눈치를 보다', vi:'nhìn sắc mặt, dò xét ý người khác', ex:'분위기상 눈치 보지 않고 퇴근할 수 있어서 좋아요.', exVi:'Không khí công ty thoải mái, tan làm không phải nhìn sắc mặt ai.' },
+      { id:'v421', pos:'n', kr:'주업종 / 부업종', vi:'ngành kinh doanh chính / phụ', ex:'귀사의 주업종은 무엇입니까?', exVi:'Ngành kinh doanh chính của quý công ty là gì?' },
+      { id:'v422', pos:'n', kr:'유통망 / 유통 채널', vi:'mạng lưới phân phối / kênh phân phối', ex:'귀사는 현재 어떤 유통망을 이용하고 계십니까?', exVi:'Quý công ty hiện đang dùng mạng lưới phân phối nào?' },
+      { id:'v423', pos:'v', kr:'입점하다', vi:'lên kệ, có mặt tại chuỗi bán lẻ', ex:'저희 제품은 전국 1,500개 이상의 마트에 입점해 있어요.', exVi:'Sản phẩm chúng tôi đã có mặt tại hơn 1.500 siêu thị toàn quốc.' },
+      { id:'v424', pos:'n', kr:'견적서 / 단가', vi:'bảng báo giá / đơn giá', ex:'협력 전에 견적서와 샘플 제품을 보내 주실 수 있을까요?', exVi:'Trước khi hợp tác anh/chị có thể gửi báo giá và hàng mẫu không?' },
+      { id:'v425', pos:'n', kr:'납기 / 납품일', vi:'thời hạn giao hàng / ngày giao hàng', ex:'품질과 납기 조건을 충족하는 업체를 선정합니다.', exVi:'Chọn nhà cung cấp đáp ứng điều kiện chất lượng và thời hạn giao hàng.' },
+      { id:'v426', pos:'n', kr:'재고 수량 / 물량', vi:'số lượng tồn kho / khối lượng lô hàng', ex:'제품 상세 정보와 재고 수량을 참고해 주세요.', exVi:'Vui lòng tham khảo thông tin chi tiết và lượng hàng tồn kho.' },
+      { id:'v427', pos:'n', kr:'결제 조건', vi:'điều kiện thanh toán', ex:'가격과 결제 조건에 합의되면 바로 계약하겠습니다.', exVi:'Nếu thống nhất giá và điều kiện thanh toán sẽ ký hợp đồng ngay.' },
+      { id:'v428', pos:'v', kr:'기준에 미달하다', vi:'không đạt tiêu chuẩn', ex:'기준에 미달하는 로트가 발견되면 바로 보고해 주세요.', exVi:'Nếu phát hiện lô hàng không đạt chuẩn vui lòng báo ngay.' },
+      { id:'v429', pos:'n', kr:'금형 / 재설계하다', vi:'khuôn mẫu / thiết kế lại', ex:'크기를 바꾸려면 금형을 재설계해야 해서 추가 비용이 발생해요.', exVi:'Muốn đổi kích thước phải thiết kế lại khuôn nên phát sinh chi phí.' },
+      { id:'v430', pos:'n', kr:'포장 규격 / 포장재', vi:'quy cách đóng gói / vật liệu bao bì', ex:'포장 단위별 수량, 중량 및 포장 규격 명세표를 주세요.', exVi:'Vui lòng cung cấp bảng kê số lượng, trọng lượng và quy cách đóng gói.' },
+      { id:'v431', pos:'v', kr:'구두로 합의하다', vi:'thỏa thuận miệng', ex:'지난달 화상 회의에서 기본 단가는 구두로 합의했잖아요.', exVi:'Trong họp trực tuyến tháng trước ta đã thỏa thuận miệng đơn giá cơ bản rồi mà.' },
+      { id:'v432', pos:'n', kr:'시장 점유율 / 입지를 넓히다', vi:'thị phần / mở rộng vị thế', ex:'동남아 일부 국가에서 약 25%의 시장 점유율을 차지하고 있어요.', exVi:'Chiếm khoảng 25% thị phần tại một số nước Đông Nam Á.' },
+      { id:'v433', pos:'n', kr:'상표 등록 / 자체 브랜드', vi:'đăng ký nhãn hiệu / thương hiệu riêng', ex:'베트남에서도 당사 명의로 상표 등록을 마쳤습니다.', exVi:'Chúng tôi cũng đã hoàn tất đăng ký nhãn hiệu tại Việt Nam.' },
+      { id:'v434', pos:'idiom', kr:'눈치를 보다', vi:'nhìn sắc mặt, dò xét ý người khác', ex:'분위기상 눈치 보지 않고 퇴근할 수 있어서 좋아요.', exVi:'Không khí công ty thoải mái, tan làm không phải nhìn sắc mặt ai.' },
     ]
   },
   {
     id: 'u5', unit: 5, title: 'Bài 5: Phó từ sắc thái & Quan điểm sống', krTitle: '5과 가치관·부사',
     desc: 'Các phó từ cực hay dùng trong giao tiếp + từ vựng tranh luận quan điểm.',
     items: [
-      { id:'v501', kr:'실수로', vi:'do lỡ tay, do sơ suất', ex:'팀원한테 보낼 이메일을 실수로 거래처에 보내 버렸어요.', exVi:'Tôi lỡ gửi nhầm email dành cho đồng đội sang đối tác.' },
-      { id:'v502', kr:'억지로', vi:'miễn cưỡng, gượng ép', ex:'상사의 비위를 맞추려고 억지로 웃을 필요는 없어요.', exVi:'Không cần cười gượng để lấy lòng cấp trên đâu.' },
-      { id:'v503', kr:'오히려', vi:'ngược lại, trái lại còn...', ex:'혼날 줄 알았는데 오히려 칭찬을 받았어요.', exVi:'Tưởng bị mắng ai ngờ lại được khen.' },
-      { id:'v504', kr:'겨우', vi:'mãi mới, chật vật mới / chỉ vỏn vẹn', ex:'어제 너무 더워서 겨우 잠이 들었어요.', exVi:'Hôm qua nóng quá mãi tôi mới chợp mắt được.' },
-      { id:'v505', kr:'진작(에)', vi:'từ sớm, lẽ ra sớm hơn', ex:'그 사실을 진작에 알았으면 좋았을 텐데.', exVi:'Giá mà biết sự thật đó từ sớm thì tốt biết mấy.' },
-      { id:'v506', kr:'하도', vi:'quá chừng, quá đỗi (dẫn tới kết quả)', ex:'오늘 하도 많이 걸어서 다리가 말을 안 들어요.', exVi:'Hôm nay đi bộ nhiều quá nên chân rã rời không nghe lời.' },
-      { id:'v507', kr:'하필', vi:'sao lại đúng lúc, trớ trêu thay', ex:'하필 야외 행사 날에 비가 쏟아졌어요.', exVi:'Trớ trêu sao lại mưa đúng ngày tổ chức sự kiện ngoài trời.' },
-      { id:'v508', kr:'어차피', vi:'đằng nào thì, dù sao cũng', ex:'어차피 혼자 해결해야 할 문제니까 남한테 기대지 마요.', exVi:'Đằng nào cũng phải tự giải quyết nên đừng dựa vào người khác.' },
-      { id:'v509', kr:'어쩐지', vi:'hèn gì, thảo nào, bảo sao', ex:'우유 유통기한이 지났네요. 어쩐지 맛이 이상하다 했어요.', exVi:'Sữa hết hạn rồi. Thảo nào lúc nãy thấy vị lạ lạ.' },
-      { id:'v510', kr:'막상', vi:'khi thực sự bắt tay vào, đến lúc thực tế', ex:'말은 쉽지, 막상 해 보면 생각보다 어려워요.', exVi:'Nói thì dễ, đến lúc làm thật mới thấy khó hơn tưởng tượng.' },
-      { id:'v511', kr:'쉬엄쉬엄', vi:'từ từ thong thả, làm vừa sức', ex:'몸이 안 좋으면 무리하지 말고 쉬엄쉬엄 해요.', exVi:'Người không khỏe thì đừng gắng quá, làm từ từ thôi.' },
-      { id:'v512', kr:'띄엄띄엄', vi:'thưa thớt, cách quãng', ex:'연락을 띄엄띄엄 하다 보니까 점점 어색해졌어요.', exVi:'Liên lạc thưa dần nên càng ngày càng ngại ngùng.' },
-      { id:'v513', kr:'고정관념 / 편견', vi:'định kiến cố hữu / thiên kiến', ex:'데이트 비용은 남자가 내야 한다는 건 고정관념이에요.', exVi:'Nghĩ đàn ông phải trả tiền hẹn hò là định kiến cố hữu.' },
-      { id:'v514', kr:'반반씩 내다 / 번갈아 가면서 내다', vi:'chia đôi / thay phiên nhau trả', ex:'번갈아 가면서 내는 건 어때요? 오늘은 내가 밥 살게.', exVi:'Thay phiên nhau trả thì sao? Hôm nay anh trả tiền ăn.' },
-      { id:'v515', kr:'쪼잔하다', vi:'bủn xỉn, tính toán chi li', ex:'반반 내자고 하면 좀 쪼잔해 보이지 않을까?', exVi:'Đề nghị chia đôi liệu có trông hơi tính toán không nhỉ?' },
-      { id:'v516', kr:'오냐오냐하다', vi:'nuông chiều quá mức', ex:'아이를 계속 오냐오냐하면 버릇이 나빠져요.', exVi:'Cứ nuông chiều con mãi thì bé sẽ sinh hư.' },
-      { id:'v517', kr:'나 몰라라 하다', vi:'làm ngơ, mặc kệ không quan tâm', ex:'남편이 집안일에 나 몰라라 해서 혼자 다 하느라 힘들어요.', exVi:'Chồng mặc kệ việc nhà nên một mình tôi làm rất vất vả.' },
-      { id:'v518', kr:'내 말이 그 말이야 / 일리가 있네', vi:'đúng ý tôi đấy / nghe cũng có lý đấy', ex:'듣고 보니 그렇네, 일리가 있어.', exVi:'Nghe bạn nói thấy cũng đúng, có lý đấy.' },
-      { id:'v519', kr:'그건 앞뒤가 안 맞잖아', vi:'điều đó trước sau bất nhất / vô lý', ex:'남녀평등을 외치면서 남자가 내라는 건 앞뒤가 안 맞잖아.', exVi:'Hô hào bình đẳng giới mà lại đòi đàn ông trả tiền thì mâu thuẫn quá.' },
+      { id:'v501', pos:'adv', kr:'실수로', vi:'do lỡ tay, do sơ suất', ex:'팀원한테 보낼 이메일을 실수로 거래처에 보내 버렸어요.', exVi:'Tôi lỡ gửi nhầm email dành cho đồng đội sang đối tác.' },
+      { id:'v502', pos:'adv', kr:'억지로', vi:'miễn cưỡng, gượng ép', ex:'상사의 비위를 맞추려고 억지로 웃을 필요는 없어요.', exVi:'Không cần cười gượng để lấy lòng cấp trên đâu.' },
+      { id:'v503', pos:'adv', kr:'오히려', vi:'ngược lại, trái lại còn...', ex:'혼날 줄 알았는데 오히려 칭찬을 받았어요.', exVi:'Tưởng bị mắng ai ngờ lại được khen.' },
+      { id:'v504', pos:'adv', kr:'겨우', vi:'mãi mới, chật vật mới / chỉ vỏn vẹn', ex:'어제 너무 더워서 겨우 잠이 들었어요.', exVi:'Hôm qua nóng quá mãi tôi mới chợp mắt được.' },
+      { id:'v505', pos:'adv', kr:'진작(에)', vi:'từ sớm, lẽ ra sớm hơn', ex:'그 사실을 진작에 알았으면 좋았을 텐데.', exVi:'Giá mà biết sự thật đó từ sớm thì tốt biết mấy.' },
+      { id:'v506', pos:'adv', kr:'하도', vi:'quá chừng, quá đỗi (dẫn tới kết quả)', ex:'오늘 하도 많이 걸어서 다리가 말을 안 들어요.', exVi:'Hôm nay đi bộ nhiều quá nên chân rã rời không nghe lời.' },
+      { id:'v507', pos:'adv', kr:'하필', vi:'sao lại đúng lúc, trớ trêu thay', ex:'하필 야외 행사 날에 비가 쏟아졌어요.', exVi:'Trớ trêu sao lại mưa đúng ngày tổ chức sự kiện ngoài trời.' },
+      { id:'v508', pos:'adv', kr:'어차피', vi:'đằng nào thì, dù sao cũng', ex:'어차피 혼자 해결해야 할 문제니까 남한테 기대지 마요.', exVi:'Đằng nào cũng phải tự giải quyết nên đừng dựa vào người khác.' },
+      { id:'v509', pos:'adv', kr:'어쩐지', vi:'hèn gì, thảo nào, bảo sao', ex:'우유 유통기한이 지났네요. 어쩐지 맛이 이상하다 했어요.', exVi:'Sữa hết hạn rồi. Thảo nào lúc nãy thấy vị lạ lạ.' },
+      { id:'v510', pos:'adv', kr:'막상', vi:'khi thực sự bắt tay vào, đến lúc thực tế', ex:'말은 쉽지, 막상 해 보면 생각보다 어려워요.', exVi:'Nói thì dễ, đến lúc làm thật mới thấy khó hơn tưởng tượng.' },
+      { id:'v511', pos:'adv', kr:'쉬엄쉬엄', vi:'từ từ thong thả, làm vừa sức', ex:'몸이 안 좋으면 무리하지 말고 쉬엄쉬엄 해요.', exVi:'Người không khỏe thì đừng gắng quá, làm từ từ thôi.' },
+      { id:'v512', pos:'adv', kr:'띄엄띄엄', vi:'thưa thớt, cách quãng', ex:'연락을 띄엄띄엄 하다 보니까 점점 어색해졌어요.', exVi:'Liên lạc thưa dần nên càng ngày càng ngại ngùng.' },
+      { id:'v513', pos:'n', kr:'고정관념 / 편견', vi:'định kiến cố hữu / thiên kiến', ex:'데이트 비용은 남자가 내야 한다는 건 고정관념이에요.', exVi:'Nghĩ đàn ông phải trả tiền hẹn hò là định kiến cố hữu.' },
+      { id:'v514', pos:'v', kr:'반반씩 내다 / 번갈아 가면서 내다', vi:'chia đôi / thay phiên nhau trả', ex:'번갈아 가면서 내는 건 어때요? 오늘은 내가 밥 살게.', exVi:'Thay phiên nhau trả thì sao? Hôm nay anh trả tiền ăn.' },
+      { id:'v515', pos:'a', kr:'쪼잔하다', vi:'bủn xỉn, tính toán chi li', ex:'반반 내자고 하면 좀 쪼잔해 보이지 않을까?', exVi:'Đề nghị chia đôi liệu có trông hơi tính toán không nhỉ?' },
+      { id:'v516', pos:'v', kr:'오냐오냐하다', vi:'nuông chiều quá mức', ex:'아이를 계속 오냐오냐하면 버릇이 나빠져요.', exVi:'Cứ nuông chiều con mãi thì bé sẽ sinh hư.' },
+      { id:'v517', pos:'v', kr:'나 몰라라 하다', vi:'làm ngơ, mặc kệ không quan tâm', ex:'남편이 집안일에 나 몰라라 해서 혼자 다 하느라 힘들어요.', exVi:'Chồng mặc kệ việc nhà nên một mình tôi làm rất vất vả.' },
+      { id:'v518', pos:'expr', kr:'내 말이 그 말이야 / 일리가 있네', vi:'đúng ý tôi đấy / nghe cũng có lý đấy', ex:'듣고 보니 그렇네, 일리가 있어.', exVi:'Nghe bạn nói thấy cũng đúng, có lý đấy.' },
+      { id:'v519', pos:'expr', kr:'그건 앞뒤가 안 맞잖아', vi:'điều đó trước sau bất nhất / vô lý', ex:'남녀평등을 외치면서 남자가 내라는 건 앞뒤가 안 맞잖아.', exVi:'Hô hào bình đẳng giới mà lại đòi đàn ông trả tiền thì mâu thuẫn quá.' },
     ]
   },
   {
     id: 'u6', unit: 6, title: 'Bài 6: Phản ánh, Khiếu nại & Kiến nghị', krTitle: '6과 건의하기',
     desc: 'Từ vựng xử lý sự cố dịch vụ, kiến nghị công ty và bày tỏ sự không hài lòng.',
     items: [
-      { id:'v601', kr:'불만을 제기하다', vi:'nêu phàn nàn, phản ánh sự bất mãn', ex:'주문한 제품에 결함이 있어서 고객 센터에 불만을 제기했어요.', exVi:'Sản phẩm đặt mua bị lỗi nên tôi đã phản ánh lên trung tâm CSKH.' },
-      { id:'v602', kr:'클레임을 제기하다 / 걸다', vi:'khiếu nại (về sản phẩm/dịch vụ)', ex:'배송된 상품이 깨져 와서 판매자에게 클레임을 걸었어요.', exVi:'Hàng giao tới bị vỡ nên tôi đã khiếu nại người bán.' },
-      { id:'v603', kr:'항의하다', vi:'kháng nghị, phản đối mạnh mẽ', ex:'주민들이 주거지역 인근 공장 건설에 반대하며 시청에 항의했어요.', exVi:'Cư dân phản đối xây nhà máy gần khu dân cư nên đã lên ủy ban kháng nghị.' },
-      { id:'v604', kr:'민원을 넣다', vi:'gửi đơn khiếu nại/phản ánh dân sự', ex:'불법 주차 때문에 관리 사무소에 민원을 넣었어요.', exVi:'Vì đỗ xe trái phép nên tôi đã phản ánh lên ban quản lý.' },
-      { id:'v605', kr:'건의하다', vi:'kiến nghị, đề xuất cải thiện', ex:'직원 휴게실에 커피 머신을 설치해 달라고 건의했어요.', exVi:'Tôi đã kiến nghị lắp máy pha cà phê trong phòng nghỉ nhân viên.' },
-      { id:'v606', kr:'조치를 취하다', vi:'áp dụng biện pháp xử lý', ex:'같은 문제가 다시 발생하지 않도록 조치를 취하겠습니다.', exVi:'Chúng tôi sẽ có biện pháp để vấn đề tương tự không tái diễn.' },
-      { id:'v607', kr:'요청하다 / 요구하다', vi:'đề nghị lịch sự / yêu cầu đòi hỏi', ex:'전액 환불을 요구했습니다.', exVi:'Tôi đã yêu cầu hoàn tiền toàn bộ.' },
-      { id:'v608', kr:'강요하다', vi:'ép buộc, áp đặt', ex:'부모님이 자신의 생각을 자녀한테 강요하면 안 돼요.', exVi:'Cha mẹ không nên áp đặt suy nghĩ của mình lên con cái.' },
-      { id:'v609', kr:'불쾌하다', vi:'khó chịu, bực bội', ex:'상대방의 사생활을 계속 물어보는 건 불쾌할 수 있어요.', exVi:'Cứ hỏi mãi về đời tư người khác có thể gây khó chịu.' },
-      { id:'v610', kr:'곤란하다', vi:'khó xử, bất tiện', ex:'지금 수업 중이라서 통화하기 곤란해요.', exVi:'Hiện tôi đang trong giờ học nên hơi bất tiện nghe máy.' },
-      { id:'v611', kr:'납득이 안 되다', vi:'không thể chấp nhận/không thấy thuyết phục', ex:'그 설명은 아무리 들어도 납득이 안 돼요.', exVi:'Lời giải thích đó nghe thế nào cũng không thuyết phục nổi.' },
-      { id:'v612', kr:'참고 넘어가다', vi:'nhịn rồi cho qua', ex:'사소한 일이라면 그냥 참고 넘어갈 것 같아요.', exVi:'Nếu là chuyện nhỏ thì chắc tôi cứ nhịn rồi cho qua.' },
-      { id:'v613', kr:'얼굴을 붉히다', vi:'đỏ mặt tía tai, căng thẳng tranh cãi', ex:'별것도 아닌 일로 서로 얼굴을 붉힐 필요가 없어요.', exVi:'Không cần phải căng thẳng cãi vã nhau vì chuyện chẳng đáng gì.' },
-      { id:'v614', kr:'책임을 전가하다 / 돌리다', vi:'đổ trách nhiệm sang người khác', ex:'문제가 생겼는데 손님한테 책임을 돌리는 느낌이었어요.', exVi:'Có vấn đề xảy ra mà tôi có cảm giác họ đang đổ lỗi ngược cho khách.' },
-      { id:'v615', kr:'N-조차', vi:'ngay cả... cũng (không)', ex:'약속 시간이 한 시간이나 지났는데 연락조차 없어요.', exVi:'Quá giờ hẹn cả tiếng rồi mà ngay cả một cuộc gọi cũng không có.' },
-      { id:'v616', kr:'진상 손님', vi:'vị khách khó tính/gây rối vô lý', ex:'말도 안 되는 이유로 클레임을 거는 진상 손님 때문에 힘들어요.', exVi:'Mệt mỏi vì khách gây rối khiếu nại với lý do vô lý.' },
+      { id:'v601', pos:'v', kr:'불만을 제기하다', vi:'nêu phàn nàn, phản ánh sự bất mãn', ex:'주문한 제품에 결함이 있어서 고객 센터에 불만을 제기했어요.', exVi:'Sản phẩm đặt mua bị lỗi nên tôi đã phản ánh lên trung tâm CSKH.' },
+      { id:'v602', pos:'v', kr:'클레임을 제기하다 / 걸다', vi:'khiếu nại (về sản phẩm/dịch vụ)', ex:'배송된 상품이 깨져 와서 판매자에게 클레임을 걸었어요.', exVi:'Hàng giao tới bị vỡ nên tôi đã khiếu nại người bán.' },
+      { id:'v603', pos:'v', kr:'항의하다', vi:'kháng nghị, phản đối mạnh mẽ', ex:'주민들이 주거지역 인근 공장 건설에 반대하며 시청에 항의했어요.', exVi:'Cư dân phản đối xây nhà máy gần khu dân cư nên đã lên ủy ban kháng nghị.' },
+      { id:'v604', pos:'v', kr:'민원을 넣다', vi:'gửi đơn khiếu nại/phản ánh dân sự', ex:'불법 주차 때문에 관리 사무소에 민원을 넣었어요.', exVi:'Vì đỗ xe trái phép nên tôi đã phản ánh lên ban quản lý.' },
+      { id:'v605', pos:'v', kr:'건의하다', vi:'kiến nghị, đề xuất cải thiện', ex:'직원 휴게실에 커피 머신을 설치해 달라고 건의했어요.', exVi:'Tôi đã kiến nghị lắp máy pha cà phê trong phòng nghỉ nhân viên.' },
+      { id:'v606', pos:'v', kr:'조치를 취하다', vi:'áp dụng biện pháp xử lý', ex:'같은 문제가 다시 발생하지 않도록 조치를 취하겠습니다.', exVi:'Chúng tôi sẽ có biện pháp để vấn đề tương tự không tái diễn.' },
+      { id:'v607', pos:'v', kr:'요청하다 / 요구하다', vi:'đề nghị lịch sự / yêu cầu đòi hỏi', ex:'전액 환불을 요구했습니다.', exVi:'Tôi đã yêu cầu hoàn tiền toàn bộ.' },
+      { id:'v608', pos:'v', kr:'강요하다', vi:'ép buộc, áp đặt', ex:'부모님이 자신의 생각을 자녀한테 강요하면 안 돼요.', exVi:'Cha mẹ không nên áp đặt suy nghĩ của mình lên con cái.' },
+      { id:'v609', pos:'a', kr:'불쾌하다', vi:'khó chịu, bực bội', ex:'상대방의 사생활을 계속 물어보는 건 불쾌할 수 있어요.', exVi:'Cứ hỏi mãi về đời tư người khác có thể gây khó chịu.' },
+      { id:'v610', pos:'a', kr:'곤란하다', vi:'khó xử, bất tiện', ex:'지금 수업 중이라서 통화하기 곤란해요.', exVi:'Hiện tôi đang trong giờ học nên hơi bất tiện nghe máy.' },
+      { id:'v611', pos:'v', kr:'납득이 안 되다', vi:'không thể chấp nhận/không thấy thuyết phục', ex:'그 설명은 아무리 들어도 납득이 안 돼요.', exVi:'Lời giải thích đó nghe thế nào cũng không thuyết phục nổi.' },
+      { id:'v612', pos:'v', kr:'참고 넘어가다', vi:'nhịn rồi cho qua', ex:'사소한 일이라면 그냥 참고 넘어갈 것 같아요.', exVi:'Nếu là chuyện nhỏ thì chắc tôi cứ nhịn rồi cho qua.' },
+      { id:'v613', pos:'idiom', kr:'얼굴을 붉히다', vi:'đỏ mặt tía tai, căng thẳng tranh cãi', ex:'별것도 아닌 일로 서로 얼굴을 붉힐 필요가 없어요.', exVi:'Không cần phải căng thẳng cãi vã nhau vì chuyện chẳng đáng gì.' },
+      { id:'v614', pos:'v', kr:'책임을 전가하다 / 돌리다', vi:'đổ trách nhiệm sang người khác', ex:'문제가 생겼는데 손님한테 책임을 돌리는 느낌이었어요.', exVi:'Có vấn đề xảy ra mà tôi có cảm giác họ đang đổ lỗi ngược cho khách.' },
+      { id:'v615', pos:'expr', kr:'N-조차', vi:'ngay cả... cũng (không)', ex:'약속 시간이 한 시간이나 지났는데 연락조차 없어요.', exVi:'Quá giờ hẹn cả tiếng rồi mà ngay cả một cuộc gọi cũng không có.' },
+      { id:'v616', pos:'n', kr:'진상 손님', vi:'vị khách khó tính/gây rối vô lý', ex:'말도 안 되는 이유로 클레임을 거는 진상 손님 때문에 힘들어요.', exVi:'Mệt mỏi vì khách gây rối khiếu nại với lý do vô lý.' },
     ]
   },
   {
     id: 'u7', unit: 7, title: 'Bài 7: Thói quen & Thành ngữ về "말"', krTitle: '7과 습관·말 관용어',
     desc: 'Quán dụng ngữ liên quan đến lời nói (말) và từ vựng về thói quen sinh hoạt.',
     items: [
-      { id:'v701', kr:'말이 안 통하다', vi:'bất đồng ngôn ngữ / bất đồng quan điểm', ex:'자기 의견만 고집해서 도저히 말이 안 통해요.', exVi:'Cứ khăng khăng ý mình nên chẳng thể nào nói chuyện được.' },
-      { id:'v702', kr:'말을 걸다', vi:'bắt chuyện', ex:'초면에 낯선 사람한테 말을 쉽게 걸지 못해요.', exVi:'Lần đầu gặp tôi không dễ bắt chuyện với người lạ.' },
-      { id:'v703', kr:'말이 씨가 된다', vi:'nói gở mồm, nói gì trúng cái xui đó', ex:'부정적인 말 하지 마세요. 말이 씨가 돼요.', exVi:'Đừng nói lời xui xẻo, kẻo nói gở thành thật đấy.' },
-      { id:'v704', kr:'말문이 막히다', vi:'cứng họng, không nói nên lời', ex:'면접관이 예상 못한 질문을 하는 바람에 말문이 막혔어요.', exVi:'Người phỏng vấn hỏi câu bất ngờ khiến tôi cứng họng.' },
-      { id:'v705', kr:'말수가 없다 / 줄어들다', vi:'ít nói, kiệm lời / ít nói đi', ex:'새로 온 대리님은 말수가 없으신데 친절하게 잘 알려 주세요.', exVi:'Anh phó phòng mới ít nói nhưng hỏi gì cũng chỉ rất tận tình.' },
-      { id:'v706', kr:'말을 자르다 / 끊다', vi:'ngắt lời, cắt ngang lời người khác', ex:'상대방의 말을 끝까지 듣지 않고 중간에 자르는 버릇이 있어요.', exVi:'Cậu ấy có thói quen chưa nghe hết đã ngắt lời người khác.' },
-      { id:'v707', kr:'말을 돌리다', vi:'đánh trống lảng, lái sang chuyện khác', ex:'결혼 계획을 물어봤더니 친구가 슬쩍 말을 돌리더라고요.', exVi:'Hỏi về kế hoạch cưới thì bạn ấy khéo léo đánh trống lảng.' },
-      { id:'v708', kr:'말만 앞세우다', vi:'chỉ giỏi nói mồm, không chịu làm', ex:'그 사람은 말만 앞세우고 실천은 안 해요.', exVi:'Người đó chỉ nói suông chứ chẳng bắt tay làm.' },
-      { id:'v709', kr:'말에 뼈가 있다 / 가시가 있다', vi:'lời nói có hàm ý / có gai công kích', ex:'겉으로는 칭찬 같았지만 잘 들어보면 말에 뼈가 있어요.', exVi:'Ngoài mặt tưởng khen nhưng nghe kỹ thì lời nói có hàm ý.' },
-      { id:'v710', kr:'말꼬리를 잡다 / 트집을 잡다', vi:'bắt bẻ từng câu chữ / bới móc kiếm chuyện', ex:'왜 남의 말꼬리를 자꾸 잡고 그래요?', exVi:'Sao cứ bắt bẻ câu chữ của người khác mãi thế?' },
-      { id:'v711', kr:'말을 맞추다 / 입을 맞추다', vi:'ngầm thống nhất lời khai/chuyện với nhau', ex:'부모님한테 들키지 않게 우리끼리 말을 맞춰야 해요.', exVi:'Để bố mẹ không phát hiện ta phải thống nhất lời với nhau trước.' },
-      { id:'v712', kr:'말끝을 흐리다', vi:'nói lấp lửng, nhỏ dần cuối câu', ex:'자신이 없는지 대답할 때 말끝을 흐렸어요.', exVi:'Chắc không tự tin nên khi trả lời cậu ấy nói lấp lửng.' },
-      { id:'v713', kr:'일을 떠안다', vi:'ôm đồm công việc', ex:'능력 밖의 일까지 무리하게 떠안다가 지쳤어요.', exVi:'Ôm đồm cả việc quá sức nên kiệt sức rồi.' },
-      { id:'v714', kr:'책임을 회피하다', vi:'trốn tránh trách nhiệm', ex:'실수를 했으면 책임을 회피하지 말고 인정해야 해요.', exVi:'Đã làm sai thì đừng trốn tránh trách nhiệm mà hãy nhận lỗi.' },
-      { id:'v715', kr:'충동구매하다', vi:'mua sắm bốc đồng, không kế hoạch', ex:'스트레스받으면 충동구매하는 나쁜 습관이 있어요.', exVi:'Tôi có tật xấu cứ căng thẳng là mua sắm bốc đồng.' },
-      { id:'v716', kr:'우유부단하다', vi:'thiếu quyết đoán, do dự', ex:'우유부단해서 작은 문제도 결정을 잘 못 내려요.', exVi:'Vì thiếu quyết đoán nên việc nhỏ cũng khó đưa ra quyết định.' },
-      { id:'v717', kr:'무의식적으로 확인하다', vi:'kiểm tra trong vô thức', ex:'알림이 없는데도 스마트폰을 무의식적으로 확인해요.', exVi:'Không có thông báo nhưng tôi vẫn vô thức mở điện thoại xem.' },
-      { id:'v718', kr:'허다하다', vi:'nhan nhản, vô số, xảy ra đầy rẫy', ex:'운전자가 스마트폰을 보다가 사고를 내는 경우가 허다해요.', exVi:'Trường hợp tài xế xem điện thoại gây tai nạn xảy ra nhan nhản.' },
+      { id:'v701', pos:'idiom', kr:'말이 안 통하다', vi:'bất đồng ngôn ngữ / bất đồng quan điểm', ex:'자기 의견만 고집해서 도저히 말이 안 통해요.', exVi:'Cứ khăng khăng ý mình nên chẳng thể nào nói chuyện được.' },
+      { id:'v702', pos:'idiom', kr:'말을 걸다', vi:'bắt chuyện', ex:'초면에 낯선 사람한테 말을 쉽게 걸지 못해요.', exVi:'Lần đầu gặp tôi không dễ bắt chuyện với người lạ.' },
+      { id:'v703', pos:'idiom', kr:'말이 씨가 된다', vi:'nói gở mồm, nói gì trúng cái xui đó', ex:'부정적인 말 하지 마세요. 말이 씨가 돼요.', exVi:'Đừng nói lời xui xẻo, kẻo nói gở thành thật đấy.' },
+      { id:'v704', pos:'idiom', kr:'말문이 막히다', vi:'cứng họng, không nói nên lời', ex:'면접관이 예상 못한 질문을 하는 바람에 말문이 막혔어요.', exVi:'Người phỏng vấn hỏi câu bất ngờ khiến tôi cứng họng.' },
+      { id:'v705', pos:'idiom', kr:'말수가 없다 / 줄어들다', vi:'ít nói, kiệm lời / ít nói đi', ex:'새로 온 대리님은 말수가 없으신데 친절하게 잘 알려 주세요.', exVi:'Anh phó phòng mới ít nói nhưng hỏi gì cũng chỉ rất tận tình.' },
+      { id:'v706', pos:'idiom', kr:'말을 자르다 / 끊다', vi:'ngắt lời, cắt ngang lời người khác', ex:'상대방의 말을 끝까지 듣지 않고 중간에 자르는 버릇이 있어요.', exVi:'Cậu ấy có thói quen chưa nghe hết đã ngắt lời người khác.' },
+      { id:'v707', pos:'idiom', kr:'말을 돌리다', vi:'đánh trống lảng, lái sang chuyện khác', ex:'결혼 계획을 물어봤더니 친구가 슬쩍 말을 돌리더라고요.', exVi:'Hỏi về kế hoạch cưới thì bạn ấy khéo léo đánh trống lảng.' },
+      { id:'v708', pos:'idiom', kr:'말만 앞세우다', vi:'chỉ giỏi nói mồm, không chịu làm', ex:'그 사람은 말만 앞세우고 실천은 안 해요.', exVi:'Người đó chỉ nói suông chứ chẳng bắt tay làm.' },
+      { id:'v709', pos:'idiom', kr:'말에 뼈가 있다 / 가시가 있다', vi:'lời nói có hàm ý / có gai công kích', ex:'겉으로는 칭찬 같았지만 잘 들어보면 말에 뼈가 있어요.', exVi:'Ngoài mặt tưởng khen nhưng nghe kỹ thì lời nói có hàm ý.' },
+      { id:'v710', pos:'idiom', kr:'말꼬리를 잡다 / 트집을 잡다', vi:'bắt bẻ từng câu chữ / bới móc kiếm chuyện', ex:'왜 남의 말꼬리를 자꾸 잡고 그래요?', exVi:'Sao cứ bắt bẻ câu chữ của người khác mãi thế?' },
+      { id:'v711', pos:'idiom', kr:'말을 맞추다 / 입을 맞추다', vi:'ngầm thống nhất lời khai/chuyện với nhau', ex:'부모님한테 들키지 않게 우리끼리 말을 맞춰야 해요.', exVi:'Để bố mẹ không phát hiện ta phải thống nhất lời với nhau trước.' },
+      { id:'v712', pos:'idiom', kr:'말끝을 흐리다', vi:'nói lấp lửng, nhỏ dần cuối câu', ex:'자신이 없는지 대답할 때 말끝을 흐렸어요.', exVi:'Chắc không tự tin nên khi trả lời cậu ấy nói lấp lửng.' },
+      { id:'v713', pos:'v', kr:'일을 떠안다', vi:'ôm đồm công việc', ex:'능력 밖의 일까지 무리하게 떠안다가 지쳤어요.', exVi:'Ôm đồm cả việc quá sức nên kiệt sức rồi.' },
+      { id:'v714', pos:'v', kr:'책임을 회피하다', vi:'trốn tránh trách nhiệm', ex:'실수를 했으면 책임을 회피하지 말고 인정해야 해요.', exVi:'Đã làm sai thì đừng trốn tránh trách nhiệm mà hãy nhận lỗi.' },
+      { id:'v715', pos:'v', kr:'충동구매하다', vi:'mua sắm bốc đồng, không kế hoạch', ex:'스트레스받으면 충동구매하는 나쁜 습관이 있어요.', exVi:'Tôi có tật xấu cứ căng thẳng là mua sắm bốc đồng.' },
+      { id:'v716', pos:'a', kr:'우유부단하다', vi:'thiếu quyết đoán, do dự', ex:'우유부단해서 작은 문제도 결정을 잘 못 내려요.', exVi:'Vì thiếu quyết đoán nên việc nhỏ cũng khó đưa ra quyết định.' },
+      { id:'v717', pos:'v', kr:'무의식적으로 확인하다', vi:'kiểm tra trong vô thức', ex:'알림이 없는데도 스마트폰을 무의식적으로 확인해요.', exVi:'Không có thông báo nhưng tôi vẫn vô thức mở điện thoại xem.' },
+      { id:'v718', pos:'a', kr:'허다하다', vi:'nhan nhản, vô số, xảy ra đầy rẫy', ex:'운전자가 스마트폰을 보다가 사고를 내는 경우가 허다해요.', exVi:'Trường hợp tài xế xem điện thoại gây tai nạn xảy ra nhan nhản.' },
     ]
   },
   {
     id: 'u8', unit: 8, title: 'Bài 8: Mua sắm, Giá trị & Thời trang (Mới)', krTitle: '8과 쇼핑',
     desc: 'Biểu hiện mở rộng với 값/나가다, miêu tả màu sắc, chất liệu vải và gu thời trang (Buổi 22).',
     items: [
-      { id:'v901', kr:'제값을 하다 / 값을 하다', vi:'đáng đồng tiền bát gạo, xứng đáng giá tiền', ex:'이 코트는 비싸지만 디자인도 예쁘고 따뜻해서 제값을 해요.', exVi:'Chiếc áo khoác này đắt nhưng thiết kế đẹp và ấm nên rất đáng tiền.' },
-      { id:'v902', kr:'이름값을 하다', vi:'đúng như danh tiếng, xứng danh', ex:'그러게 말이에요. 정말 맛집답게 이름값을 하네요.', exVi:'Công nhận luôn. Đúng chất quán ngon có tiếng, xứng danh thật.' },
-      { id:'v903', kr:'이름값 못하다', vi:'không xứng với danh tiếng', ex:'유명한 브랜드인데 생각보다 품질이 떨어져서 이름값을 못해요.', exVi:'Thương hiệu nổi tiếng mà chất lượng kém hơn tưởng tượng, không xứng danh.' },
-      { id:'v904', kr:'값나가다', vi:'đắt giá, có giá trị vật chất cao', ex:'오래된 와인일수록 더 값나가요.', exVi:'Rượu vang càng lâu năm thì càng đắt giá.' },
-      { id:'v905', kr:'값지다', vi:'quý giá, đáng giá (về mặt tinh thần/giá trị)', ex:'이번 실패를 통해서 값진 교훈을 얻었어요.', exVi:'Qua thất bại lần này tôi đã rút ra được bài học quý giá.' },
-      { id:'v906', kr:'나잇값 하다', vi:'cư xử đúng với tuổi tác', ex:'나이가 많다고 해서 다 나잇값을 하는 건 아니에요.', exVi:'Không phải cứ nhiều tuổi là đều cư xử đúng mực với tuổi đâu.' },
-      { id:'v907', kr:'싼 게 비지떡이다', vi:'của rẻ là của ôi', ex:'너무 싸길래 샀는데 금방 망가졌어요. 역시 싼 게 비지떡이에요.', exVi:'Thấy rẻ quá nên mua ai ngờ nhanh hỏng, đúng là của rẻ là của ôi.' },
-      { id:'v908', kr:'큰마음을 먹다', vi:'hạ quyết tâm lớn (mới dám mua/làm)', ex:'비싸지만 겨울에 오래 입으려고 큰마음을 먹고 패딩을 샀어요.', exVi:'Đắt nhưng để mặc lâu mùa đông nên tôi đã hạ quyết tâm mua áo phao.' },
-      { id:'v909', kr:'부피가 크다 / 부피를 차지하다', vi:'cồng kềnh / chiếm nhiều diện tích', ex:'겨울 패딩은 부피가 커서 옷장 공간을 많이 차지해요.', exVi:'Áo phao mùa đông cồng kềnh nên chiếm rất nhiều diện tích tủ.' },
-      { id:'v910', kr:'이가 나가다 / 올이 나가다', vi:'bị mẻ (bát, răng) / bị xước sợi (vải, tất)', ex:'아끼던 그릇의 이가 나가서 속상해요.', exVi:'Chiếc bát yêu thích bị mẻ mất nên tôi tiếc quá.' },
-      { id:'v911', kr:'진하다 / 연하다', vi:'đậm / nhạt (màu sắc, vị nước dùng)', ex:'육수가 진하고 맛있어요. / 올봄에는 연한 색 옷이 인기예요.', exVi:'Nước dùng đậm đà ngon quá. / Xuân này quần áo màu nhạt đang thịnh hành.' },
-      { id:'v912', kr:'계통', vi:'gam màu, tông màu', ex:'저는 화려한 색보다 차분한 계통의 색을 좋아해요.', exVi:'Tôi thích các gam màu trầm nhã nhặn hơn là màu sặc sỡ.' },
-      { id:'v913', kr:'요란하다', vi:'lòe loẹt, ầm ĩ, phô trương', ex:'시작은 요란했는데 결과는 별로였어요.', exVi:'Khởi đầu thì rầm rộ mà kết quả lại chẳng ra sao.' },
-      { id:'v914', kr:'무난하다', vi:'dễ mặc, an toàn, phù hợp số đông', ex:'선물 고르기 어려울 때는 상품권이 제일 무난해요.', exVi:'Lúc khó chọn quà thì phiếu quà tặng là lựa chọn an toàn nhất.' },
-      { id:'v915', kr:'은은하다', vi:'nhẹ nhàng, thoang thoảng, dịu nhẹ', ex:'이 향수는 향이 은은해서 매일 뿌려도 부담이 없어요.', exVi:'Nước hoa này mùi thoang thoảng dịu nhẹ nên xịt hằng ngày rất dễ chịu.' },
-      { id:'v916', kr:'투명하다', vi:'trong suốt / minh bạch, rõ ràng', ex:'속이 훤히 보일 정도로 물이 투명해요.', exVi:'Nước trong suốt đến mức nhìn thấu tận đáy.' },
-      { id:'v917', kr:'비치다 / 비침이 없다', vi:'bị xuyên thấu, lộ bên trong / không bị lộ', ex:'원단이 얇아서 햇빛 아래에서는 속이 다 비쳐요.', exVi:'Chất vải mỏng nên ra nắng bị nhìn xuyên thấu hết bên trong.' },
-      { id:'v918', kr:'유행을 타지 않다', vi:'không bị lỗi mốt theo xu hướng', ex:'트렌치코트는 유행을 타지 않아서 매년 입기 좋아요.', exVi:'Áo trench coat không bao giờ lỗi mốt nên năm nào mặc cũng đẹp.' },
-      { id:'v919', kr:'유행을 앞서가다', vi:'đi trước xu hướng, đón đầu mốt', ex:'그 친구는 패션 감각이 좋아서 늘 유행을 앞서가요.', exVi:'Bạn đó có gu thời trang tốt nên lúc nào cũng đi trước xu hướng.' },
-      { id:'v920', kr:'안목이 있다', vi:'có mắt thẩm mỹ, có con mắt tinh tường', ex:'패션에 대한 안목이 있어서 항상 옷을 세련되게 입어요.', exVi:'Có mắt thẩm mỹ về thời trang nên lúc nào cũng ăn mặc rất tinh tế.' },
-      { id:'v921', kr:'촉감이 좋다', vi:'sờ êm tay, chất vải mềm mịn', ex:'면 100%라서 촉감이 좋고 잠이 잘 와요.', exVi:'Vì 100% cotton nên sờ rất êm tay và ngủ rất ngon.' },
-      { id:'v922', kr:'맵시 있다 / 맵시가 나다', vi:'mặc lên tôn dáng, đẹp dáng', ex:'허리선이 들어가 있어서 입으면 맵시가 나요.', exVi:'Áo có chiết eo nên mặc lên rất tôn dáng.' },
+      { id:'v901', pos:'v', kr:'제값을 하다 / 값을 하다', vi:'đáng đồng tiền bát gạo, xứng đáng giá tiền', ex:'이 코트는 비싸지만 디자인도 예쁘고 따뜻해서 제값을 해요.', exVi:'Chiếc áo khoác này đắt nhưng thiết kế đẹp và ấm nên rất đáng tiền.' },
+      { id:'v902', pos:'v', kr:'이름값을 하다', vi:'đúng như danh tiếng, xứng danh', ex:'그러게 말이에요. 정말 맛집답게 이름값을 하네요.', exVi:'Công nhận luôn. Đúng chất quán ngon có tiếng, xứng danh thật.' },
+      { id:'v903', pos:'v', kr:'이름값 못하다', vi:'không xứng với danh tiếng', ex:'유명한 브랜드인데 생각보다 품질이 떨어져서 이름값을 못해요.', exVi:'Thương hiệu nổi tiếng mà chất lượng kém hơn tưởng tượng, không xứng danh.' },
+      { id:'v904', pos:'v', kr:'값나가다', vi:'đắt giá, có giá trị vật chất cao', ex:'오래된 와인일수록 더 값나가요.', exVi:'Rượu vang càng lâu năm thì càng đắt giá.' },
+      { id:'v905', pos:'a', kr:'값지다', vi:'quý giá, đáng giá (về mặt tinh thần/giá trị)', ex:'이번 실패를 통해서 값진 교훈을 얻었어요.', exVi:'Qua thất bại lần này tôi đã rút ra được bài học quý giá.' },
+      { id:'v906', pos:'v', kr:'나잇값 하다', vi:'cư xử đúng với tuổi tác', ex:'나이가 많다고 해서 다 나잇값을 하는 건 아니에요.', exVi:'Không phải cứ nhiều tuổi là đều cư xử đúng mực với tuổi đâu.' },
+      { id:'v907', pos:'idiom', kr:'싼 게 비지떡이다', vi:'của rẻ là của ôi', ex:'너무 싸길래 샀는데 금방 망가졌어요. 역시 싼 게 비지떡이에요.', exVi:'Thấy rẻ quá nên mua ai ngờ nhanh hỏng, đúng là của rẻ là của ôi.' },
+      { id:'v908', pos:'v', kr:'큰마음을 먹다', vi:'hạ quyết tâm lớn (mới dám mua/làm)', ex:'비싸지만 겨울에 오래 입으려고 큰마음을 먹고 패딩을 샀어요.', exVi:'Đắt nhưng để mặc lâu mùa đông nên tôi đã hạ quyết tâm mua áo phao.' },
+      { id:'v909', pos:'a', kr:'부피가 크다 / 부피를 차지하다', vi:'cồng kềnh / chiếm nhiều diện tích', ex:'겨울 패딩은 부피가 커서 옷장 공간을 많이 차지해요.', exVi:'Áo phao mùa đông cồng kềnh nên chiếm rất nhiều diện tích tủ.' },
+      { id:'v910', pos:'v', kr:'이가 나가다 / 올이 나가다', vi:'bị mẻ (bát, răng) / bị xước sợi (vải, tất)', ex:'아끼던 그릇의 이가 나가서 속상해요.', exVi:'Chiếc bát yêu thích bị mẻ mất nên tôi tiếc quá.' },
+      { id:'v911', pos:'a', kr:'진하다 / 연하다', vi:'đậm / nhạt (màu sắc, vị nước dùng)', ex:'육수가 진하고 맛있어요. / 올봄에는 연한 색 옷이 인기예요.', exVi:'Nước dùng đậm đà ngon quá. / Xuân này quần áo màu nhạt đang thịnh hành.' },
+      { id:'v912', pos:'n', kr:'계통', vi:'gam màu, tông màu', ex:'저는 화려한 색보다 차분한 계통의 색을 좋아해요.', exVi:'Tôi thích các gam màu trầm nhã nhặn hơn là màu sặc sỡ.' },
+      { id:'v913', pos:'a', kr:'요란하다', vi:'lòe loẹt, ầm ĩ, phô trương', ex:'시작은 요란했는데 결과는 별로였어요.', exVi:'Khởi đầu thì rầm rộ mà kết quả lại chẳng ra sao.' },
+      { id:'v914', pos:'a', kr:'무난하다', vi:'dễ mặc, an toàn, phù hợp số đông', ex:'선물 고르기 어려울 때는 상품권이 제일 무난해요.', exVi:'Lúc khó chọn quà thì phiếu quà tặng là lựa chọn an toàn nhất.' },
+      { id:'v915', pos:'a', kr:'은은하다', vi:'nhẹ nhàng, thoang thoảng, dịu nhẹ', ex:'이 향수는 향이 은은해서 매일 뿌려도 부담이 없어요.', exVi:'Nước hoa này mùi thoang thoảng dịu nhẹ nên xịt hằng ngày rất dễ chịu.' },
+      { id:'v916', pos:'a', kr:'투명하다', vi:'trong suốt / minh bạch, rõ ràng', ex:'속이 훤히 보일 정도로 물이 투명해요.', exVi:'Nước trong suốt đến mức nhìn thấu tận đáy.' },
+      { id:'v917', pos:'v', kr:'비치다 / 비침이 없다', vi:'bị xuyên thấu, lộ bên trong / không bị lộ', ex:'원단이 얇아서 햇빛 아래에서는 속이 다 비쳐요.', exVi:'Chất vải mỏng nên ra nắng bị nhìn xuyên thấu hết bên trong.' },
+      { id:'v918', pos:'v', kr:'유행을 타지 않다', vi:'không bị lỗi mốt theo xu hướng', ex:'트렌치코트는 유행을 타지 않아서 매년 입기 좋아요.', exVi:'Áo trench coat không bao giờ lỗi mốt nên năm nào mặc cũng đẹp.' },
+      { id:'v919', pos:'v', kr:'유행을 앞서가다', vi:'đi trước xu hướng, đón đầu mốt', ex:'그 친구는 패션 감각이 좋아서 늘 유행을 앞서가요.', exVi:'Bạn đó có gu thời trang tốt nên lúc nào cũng đi trước xu hướng.' },
+      { id:'v920', pos:'a', kr:'안목이 있다', vi:'có mắt thẩm mỹ, có con mắt tinh tường', ex:'패션에 대한 안목이 있어서 항상 옷을 세련되게 입어요.', exVi:'Có mắt thẩm mỹ về thời trang nên lúc nào cũng ăn mặc rất tinh tế.' },
+      { id:'v921', pos:'a', kr:'촉감이 좋다', vi:'sờ êm tay, chất vải mềm mịn', ex:'면 100%라서 촉감이 좋고 잠이 잘 와요.', exVi:'Vì 100% cotton nên sờ rất êm tay và ngủ rất ngon.' },
+      { id:'v922', pos:'a', kr:'맵시 있다 / 맵시가 나다', vi:'mặc lên tôn dáng, đẹp dáng', ex:'허리선이 들어가 있어서 입으면 맵시가 나요.', exVi:'Áo có chiết eo nên mặc lên rất tôn dáng.' },
     ]
   },
   {
     id: 'idioms', unit: 0, title: 'Mỗi ngày 1 câu tiếng Hàn (Khẩu ngữ)', krTitle: '매일 한 문장',
     desc: '24 câu khẩu ngữ tự nhiên người Hàn hay dùng, tổng hợp từ cuối các buổi học.',
     items: [
-      { id:'v801', kr:'가는 날이 장날이라더니', vi:'đúng là đen thật, đi đúng ngày xui/đóng cửa', ex:'가는 날이 장날이라더니 오늘은 빵집이 문을 닫았네.', exVi:'Đúng là xui thật, hôm nay tiệm bánh lại đóng cửa.' },
-      { id:'v802', kr:'가리는 거 없어요', vi:'tôi không kén gì cả, gì cũng được', ex:'못 먹는 음식 있어요? — 아니요, 가리는 거 없어요.', exVi:'Có món nào bạn không ăn được không? — Không, tôi không kén gì cả.' },
-      { id:'v803', kr:'가망 없을 거 같아요', vi:'chắc hết hy vọng rồi / không có cửa đâu', ex:'실수를 너무 많이 해서 합격할 가망 없을 거 같아요.', exVi:'Mắc nhiều lỗi quá nên chắc không có hy vọng đỗ đâu.' },
-      { id:'v804', kr:'간 떨어질 뻔했어요', vi:'hết hồn, giật thót tim (suýt rớt tim)', ex:'밤새 작업한 파일 날린 줄 알고 진짜 간 떨어질 뻔했어요.', exVi:'Tưởng mất file làm thức trắng đêm, hết cả hồn.' },
-      { id:'v805', kr:'걱정도 팔자다', vi:'đúng là hay lo bò trắng răng', ex:'실내 공연인데 비 온다고 걱정하다니, 걱정도 팔자다.', exVi:'Diễn trong nhà mà cứ lo mưa, đúng là khéo lo thừa.' },
-      { id:'v806', kr:'굳이 그럴 거 있어요?', vi:'có nhất thiết phải thế không?', ex:'현금 찾으러 갈 필요 없어요. 굳이 그럴 거 있어요? 이체해 주세요.', exVi:'Cần gì phải ra rút tiền mặt? Chuyển khoản là được mà.' },
-      { id:'v807', kr:'그게 말이 돼요?', vi:'nghe có hợp lý không? / vô lý thế!', ex:'발표자가 늦는다니, 그게 지금 말이 된다고 생각해요?', exVi:'Người thuyết trình mà đi muộn, bạn thấy có chấp nhận được không?' },
-      { id:'v808', kr:'금강산도 식후경이라는데', vi:'có thực mới vực được đạo (ăn trước đã)', ex:'금강산도 식후경이라는데 먼저 밥부터 먹자.', exVi:'Có thực mới vực được đạo, đi ăn trước đã nào.' },
-      { id:'v809', kr:'내가 하지 말랬지?', vi:'tôi đã bảo đừng làm rồi mà!', ex:'그러게 내가 하지 말랬지? 왜 내 말을 안 들어?', exVi:'Đấy, tôi đã bảo đừng làm rồi cơ mà! Sao không nghe?' },
-      { id:'v810', kr:'또 이러시면 곤란해요', vi:'anh/chị lại thế nữa thì khó xử lắm đấy', ex:'또 주문을 잘못 받으셨어요? 또 이러시면 곤란해요.', exVi:'Lại nhận nhầm đơn nữa à? Lại thế này là không ổn đâu.' },
-      { id:'v811', kr:'발이 묶였어요', vi:'bị mắc kẹt không đi đâu được', ex:'안개 때문에 비행기를 못 타서 공항에 발이 묶였어요.', exVi:'Vì sương mù không bay được nên tôi bị kẹt ở sân bay.' },
-      { id:'v812', kr:'애 태우지 마 / 속 끓이지 마', vi:'đừng lo lắng sốt ruột nữa', ex:'별일 아닐 거니까 너무 애 태우지 마.', exVi:'Chắc không có chuyện gì đâu, đừng sốt ruột quá.' },
-      { id:'v813', kr:'초췌해 보여요', vi:'trông tiều tụy, xanh xao quá', ex:'어제 술 많이 마셨어요? 얼굴이 초췌해 보여요!', exVi:'Hôm qua uống nhiều rượu à? Trông mặt tiều tụy quá!' },
-      { id:'v814', kr:'일이 꼬여서', vi:'mọi việc cứ rối tung/trục trặc hết cả lên', ex:'자꾸 일이 꼬여서 일정을 바꿨어요.', exVi:'Việc cứ trục trặc liên tục nên tôi đổi lịch trình rồi.' },
-      { id:'v815', kr:'나도 참을 만큼 참았어요', vi:'tôi cũng nhịn hết mức chịu đựng rồi', ex:'저도 참을 만큼 참았어요. 더 이상 못 다니겠어요.', exVi:'Tôi cũng chịu đựng đến giới hạn rồi, không đi làm tiếp nổi nữa.' },
-      { id:'v816', kr:'나잇값 좀 해요', vi:'cư xử cho đúng với tuổi của mình đi', ex:'네 문제는 네가 해결해야지, 나잇값 좀 해!', exVi:'Chuyện của mình phải tự giải quyết chứ, lớn rồi đấy!' },
-      { id:'v817', kr:'등골이 오싹했어요 / 간담이 서늘했어요', vi:'lạnh sống lưng, rợn tóc gáy', ex:'영화 마지막 장면은 진짜 등골이 오싹했어요.', exVi:'Cảnh cuối bộ phim thật sự làm tôi lạnh sống lưng.' },
-      { id:'v818', kr:'바가지 썼네요', vi:'bị chặt chém (mua hớ đắt quá) rồi', ex:'머리 조금 잘랐는데 5만 원 냈다고요? 바가지 썼네요.', exVi:'Cắt có chút tóc mà mất 50 nghìn won? Bị chặt chém rồi!' },
-      { id:'v819', kr:'박빙이야 / 막상막하예요', vi:'kẻ tám lạng người nửa cân, ngang tài ngang sức', ex:'두 사람 한국어 실력이 막상막하예요.', exVi:'Trình độ tiếng Hàn của hai người ngang tài ngang sức.' },
-      { id:'v820', kr:'뻥치고 있네', vi:'lại chém gió / nói phét rồi', ex:'올해 책 백 권 읽었다고? 뻥치고 있네!', exVi:'Năm nay đọc 100 cuốn sách á? Lại chém gió rồi!' },
-      { id:'v821', kr:'변덕 부리지 마세요', vi:'đừng có thay đổi xoành xoạch thế', ex:'아깐 삼계탕 먹고 싶다더니, 변덕 부리지 마세요.', exVi:'Lúc nãy đòi ăn gà tần sâm cơ mà, đừng đổi ý xoành xoạch thế.' },
-      { id:'v822', kr:'본의 아니게 폐를 끼쳤네요', vi:'vô tình làm phiền anh/chị rồi', ex:'차가 고장 나는 바람에 본의 아니게 폐를 끼쳤네요.', exVi:'Xe hỏng nên vô tình làm phiền mọi người quá.' },
-      { id:'v823', kr:'비행기 태우지 마세요', vi:'đừng tâng bốc/nịnh tôi lên mây thế', ex:'가수인 줄 알았다니, 비행기 태우지 마세요.', exVi:'Lại còn bảo tưởng ca sĩ, đừng tâng bốc tôi thế chứ.' },
-      { id:'v824', kr:'선택의 여지가 없어요', vi:'không còn lựa chọn nào khác', ex:'졸업하려면 그 과목을 꼭 들어야 해서 선택의 여지가 없어요.', exVi:'Muốn tốt nghiệp bắt buộc phải học môn đó nên không có lựa chọn khác.' },
+      { id:'v801', pos:'expr', kr:'가는 날이 장날이라더니', vi:'đúng là đen thật, đi đúng ngày xui/đóng cửa', ex:'가는 날이 장날이라더니 오늘은 빵집이 문을 닫았네.', exVi:'Đúng là xui thật, hôm nay tiệm bánh lại đóng cửa.' },
+      { id:'v802', pos:'expr', kr:'가리는 거 없어요', vi:'tôi không kén gì cả, gì cũng được', ex:'못 먹는 음식 있어요? — 아니요, 가리는 거 없어요.', exVi:'Có món nào bạn không ăn được không? — Không, tôi không kén gì cả.' },
+      { id:'v803', pos:'expr', kr:'가망 없을 거 같아요', vi:'chắc hết hy vọng rồi / không có cửa đâu', ex:'실수를 너무 많이 해서 합격할 가망 없을 거 같아요.', exVi:'Mắc nhiều lỗi quá nên chắc không có hy vọng đỗ đâu.' },
+      { id:'v804', pos:'expr', kr:'간 떨어질 뻔했어요', vi:'hết hồn, giật thót tim (suýt rớt tim)', ex:'밤새 작업한 파일 날린 줄 알고 진짜 간 떨어질 뻔했어요.', exVi:'Tưởng mất file làm thức trắng đêm, hết cả hồn.' },
+      { id:'v805', pos:'expr', kr:'걱정도 팔자다', vi:'đúng là hay lo bò trắng răng', ex:'실내 공연인데 비 온다고 걱정하다니, 걱정도 팔자다.', exVi:'Diễn trong nhà mà cứ lo mưa, đúng là khéo lo thừa.' },
+      { id:'v806', pos:'expr', kr:'굳이 그럴 거 있어요?', vi:'có nhất thiết phải thế không?', ex:'현금 찾으러 갈 필요 없어요. 굳이 그럴 거 있어요? 이체해 주세요.', exVi:'Cần gì phải ra rút tiền mặt? Chuyển khoản là được mà.' },
+      { id:'v807', pos:'expr', kr:'그게 말이 돼요?', vi:'nghe có hợp lý không? / vô lý thế!', ex:'발표자가 늦는다니, 그게 지금 말이 된다고 생각해요?', exVi:'Người thuyết trình mà đi muộn, bạn thấy có chấp nhận được không?' },
+      { id:'v808', pos:'expr', kr:'금강산도 식후경이라는데', vi:'có thực mới vực được đạo (ăn trước đã)', ex:'금강산도 식후경이라는데 먼저 밥부터 먹자.', exVi:'Có thực mới vực được đạo, đi ăn trước đã nào.' },
+      { id:'v809', pos:'expr', kr:'내가 하지 말랬지?', vi:'tôi đã bảo đừng làm rồi mà!', ex:'그러게 내가 하지 말랬지? 왜 내 말을 안 들어?', exVi:'Đấy, tôi đã bảo đừng làm rồi cơ mà! Sao không nghe?' },
+      { id:'v810', pos:'expr', kr:'또 이러시면 곤란해요', vi:'anh/chị lại thế nữa thì khó xử lắm đấy', ex:'또 주문을 잘못 받으셨어요? 또 이러시면 곤란해요.', exVi:'Lại nhận nhầm đơn nữa à? Lại thế này là không ổn đâu.' },
+      { id:'v811', pos:'expr', kr:'발이 묶였어요', vi:'bị mắc kẹt không đi đâu được', ex:'안개 때문에 비행기를 못 타서 공항에 발이 묶였어요.', exVi:'Vì sương mù không bay được nên tôi bị kẹt ở sân bay.' },
+      { id:'v812', pos:'expr', kr:'애 태우지 마 / 속 끓이지 마', vi:'đừng lo lắng sốt ruột nữa', ex:'별일 아닐 거니까 너무 애 태우지 마.', exVi:'Chắc không có chuyện gì đâu, đừng sốt ruột quá.' },
+      { id:'v813', pos:'expr', kr:'초췌해 보여요', vi:'trông tiều tụy, xanh xao quá', ex:'어제 술 많이 마셨어요? 얼굴이 초췌해 보여요!', exVi:'Hôm qua uống nhiều rượu à? Trông mặt tiều tụy quá!' },
+      { id:'v814', pos:'expr', kr:'일이 꼬여서', vi:'mọi việc cứ rối tung/trục trặc hết cả lên', ex:'자꾸 일이 꼬여서 일정을 바꿨어요.', exVi:'Việc cứ trục trặc liên tục nên tôi đổi lịch trình rồi.' },
+      { id:'v815', pos:'expr', kr:'나도 참을 만큼 참았어요', vi:'tôi cũng nhịn hết mức chịu đựng rồi', ex:'저도 참을 만큼 참았어요. 더 이상 못 다니겠어요.', exVi:'Tôi cũng chịu đựng đến giới hạn rồi, không đi làm tiếp nổi nữa.' },
+      { id:'v816', pos:'expr', kr:'나잇값 좀 해요', vi:'cư xử cho đúng với tuổi của mình đi', ex:'네 문제는 네가 해결해야지, 나잇값 좀 해!', exVi:'Chuyện của mình phải tự giải quyết chứ, lớn rồi đấy!' },
+      { id:'v817', pos:'expr', kr:'등골이 오싹했어요 / 간담이 서늘했어요', vi:'lạnh sống lưng, rợn tóc gáy', ex:'영화 마지막 장면은 진짜 등골이 오싹했어요.', exVi:'Cảnh cuối bộ phim thật sự làm tôi lạnh sống lưng.' },
+      { id:'v818', pos:'expr', kr:'바가지 썼네요', vi:'bị chặt chém (mua hớ đắt quá) rồi', ex:'머리 조금 잘랐는데 5만 원 냈다고요? 바가지 썼네요.', exVi:'Cắt có chút tóc mà mất 50 nghìn won? Bị chặt chém rồi!' },
+      { id:'v819', pos:'expr', kr:'박빙이야 / 막상막하예요', vi:'kẻ tám lạng người nửa cân, ngang tài ngang sức', ex:'두 사람 한국어 실력이 막상막하예요.', exVi:'Trình độ tiếng Hàn của hai người ngang tài ngang sức.' },
+      { id:'v820', pos:'expr', kr:'뻥치고 있네', vi:'lại chém gió / nói phét rồi', ex:'올해 책 백 권 읽었다고? 뻥치고 있네!', exVi:'Năm nay đọc 100 cuốn sách á? Lại chém gió rồi!' },
+      { id:'v821', pos:'expr', kr:'변덕 부리지 마세요', vi:'đừng có thay đổi xoành xoạch thế', ex:'아깐 삼계탕 먹고 싶다더니, 변덕 부리지 마세요.', exVi:'Lúc nãy đòi ăn gà tần sâm cơ mà, đừng đổi ý xoành xoạch thế.' },
+      { id:'v822', pos:'expr', kr:'본의 아니게 폐를 끼쳤네요', vi:'vô tình làm phiền anh/chị rồi', ex:'차가 고장 나는 바람에 본의 아니게 폐를 끼쳤네요.', exVi:'Xe hỏng nên vô tình làm phiền mọi người quá.' },
+      { id:'v823', pos:'expr', kr:'비행기 태우지 마세요', vi:'đừng tâng bốc/nịnh tôi lên mây thế', ex:'가수인 줄 알았다니, 비행기 태우지 마세요.', exVi:'Lại còn bảo tưởng ca sĩ, đừng tâng bốc tôi thế chứ.' },
+      { id:'v824', pos:'expr', kr:'선택의 여지가 없어요', vi:'không còn lựa chọn nào khác', ex:'졸업하려면 그 과목을 꼭 들어야 해서 선택의 여지가 없어요.', exVi:'Muốn tốt nghiệp bắt buộc phải học môn đó nên không có lựa chọn khác.' },
     ]
   }
 ];
@@ -1071,6 +1089,24 @@ const UNIT_THEME = {
 };
 function getTheme(unit) { return UNIT_THEME[unit] || UNIT_THEME[1]; }
 
+const POS_META = {
+  n:     { vi:'Danh từ',       kr:'명사', cls:'bg-[#ece7de] text-[#5a544a] border-[#dcd4c6]' },
+  v:     { vi:'Động từ',       kr:'동사', cls:'bg-[#e3efed] text-[#1f5f5b] border-[#c4dfdc]' },
+  a:     { vi:'Tính từ',       kr:'형용사', cls:'bg-[#e3f1e5] text-[#2f7d3a] border-[#bfe0c4]' },
+  adv:   { vi:'Phó từ',        kr:'부사', cls:'bg-[#fff6e6] text-[#8a5a00] border-[#f0d9a8]' },
+  idiom: { vi:'Quán dụng ngữ', kr:'관용어', cls:'bg-[#f8e7df] text-[#b4532a] border-[#eccbbb]' },
+  expr:  { vi:'Khẩu ngữ / Mẫu câu', kr:'표현', cls:'bg-[#efeaf4] text-[#5e4d7a] border-[#ddd4e8]' }
+};
+function posBadge(pos) {
+  const m = POS_META[pos] || POS_META.n;
+  return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-semibold whitespace-nowrap ${m.cls}">${m.vi} <span class="opacity-70 font-normal">${m.kr}</span></span>`;
+}
+function posText(pos) {
+  const m = POS_META[pos] || POS_META.n;
+  return `${m.vi} (${m.kr})`;
+}
+
+
 const STORAGE_KEY = 'gtnc_t11_korean_progress_v1';
 let state = {
   tab: 'vocab',
@@ -1334,6 +1370,8 @@ function getFilteredVocab() {
     : (VOCAB_TOPICS.find(t => t.id === state.vocabTopic)?.items || []);
   const q = (document.getElementById('vocab-search')?.value || '').trim().toLowerCase();
   const st = document.getElementById('vocab-status-filter')?.value || 'all';
+  const pf = document.getElementById('vocab-pos-filter')?.value || 'all';
+  if (pf !== 'all') items = items.filter(i => i.pos === pf);
   if (q) items = items.filter(i => i.kr.toLowerCase().includes(q) || i.vi.toLowerCase().includes(q) || i.ex.toLowerCase().includes(q));
   if (st === 'mastered') items = items.filter(i => state.masteredVocab.includes(i.id));
   if (st === 'unmastered') items = items.filter(i => !state.masteredVocab.includes(i.id));
@@ -1411,7 +1449,7 @@ function renderVocabView() {
         <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="text-base font-extrabold text-[var(--foreground)]">${esc(it.kr)}</div>
+              <div class="flex flex-wrap items-center gap-1.5"><span class="text-base font-extrabold text-[var(--foreground)]">${esc(it.kr)}</span>${posBadge(it.pos)}</div>
               <div class="text-xs sm:text-sm font-semibold mt-0.5" style="color:${cardTh.hex}">${esc(it.vi)}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -1463,6 +1501,7 @@ function renderVocabView() {
           <div class="flashcard-inner relative min-h-[250px] ${state.flashFlipped ? 'flipped' : ''}">
             <div class="flashcard-face absolute inset-0 bg-[var(--card)] border-2 ${done ? 'border-[var(--success)]' : 'border-[var(--border)]'} rounded-2xl p-6 flex flex-col items-center justify-center text-center gap-3">
               <span class="text-xs text-[var(--muted-foreground)]">${frontSub}</span>
+              <div>${posBadge(cur.pos)}</div>
               <div class="text-2xl sm:text-3xl font-bold">${esc(frontMain)}</div>
               ${!state.flashReverse ? `<button data-speak="${esc(cur.kr)}" onclick="event.stopPropagation();speakKr(this.dataset.speak)" class="px-3 py-1 text-xs rounded-full border border-[var(--border)] bg-[var(--background)]">🔊 Nghe phát âm</button>` : ''}
             </div>
@@ -2882,6 +2921,7 @@ function resetDictFilters() {
   document.getElementById('dict-search').value = '';
   document.getElementById('dict-topic').value = 'all';
   document.getElementById('dict-status').value = 'all';
+  if (document.getElementById('dict-pos')) document.getElementById('dict-pos').value = 'all';
   document.getElementById('dict-sort').value = 'unit';
   state.dictChoseong = 'all';
   state.dictHide = null;
@@ -2892,10 +2932,12 @@ function getFilteredDictItems() {
   const q = (document.getElementById('dict-search')?.value || '').trim().toLowerCase();
   const topic = document.getElementById('dict-topic')?.value || 'all';
   const status = document.getElementById('dict-status')?.value || 'all';
+  const posFilter = document.getElementById('dict-pos')?.value || 'all';
   const sortBy = document.getElementById('dict-sort')?.value || 'unit';
 
   let list = getAllVocab();
   if (topic !== 'all') list = list.filter(x => x.topicId === topic);
+  if (posFilter !== 'all') list = list.filter(x => x.pos === posFilter);
   if (state.dictChoseong !== 'all') list = list.filter(x => getChoseong(x.kr) === state.dictChoseong);
   if (status === 'mastered') list = list.filter(x => state.masteredVocab.includes(x.id));
   if (status === 'unmastered') list = list.filter(x => !state.masteredVocab.includes(x.id));
@@ -2921,9 +2963,9 @@ function getFilteredDictItems() {
 
 function copyFilteredDict() {
   const items = getFilteredDictItems();
-  const lines = ['Bài/Chủ đề\tTiếng Hàn\tNghĩa tiếng Việt\tVí dụ\tDịch ví dụ'];
+  const lines = ['Bài/Chủ đề\tLoại từ\tTiếng Hàn\tNghĩa tiếng Việt\tVí dụ\tDịch ví dụ'];
   items.forEach(it => {
-    lines.push(`${it.topicTitle}\t${it.kr}\t${it.vi}\t${it.ex}\t${it.exVi}`);
+    lines.push(`${it.topicTitle}\t${posText(it.pos)}\t${it.kr}\t${it.vi}\t${it.ex}\t${it.exVi}`);
   });
   navigator.clipboard?.writeText(lines.join('\n')).then(() => {
     const t = document.getElementById('dict-copy-toast');
@@ -2993,6 +3035,7 @@ function renderDictView() {
       <td class="p-2.5 whitespace-nowrap">
         <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#ece7de] text-[#5a544a]">${unitLabel}</span>
       </td>
+      <td class="p-2.5 whitespace-nowrap">${posBadge(it.pos)}</td>
       <td class="p-2.5">
         <div class="flex items-center gap-1.5">
           <button data-speak="${esc(it.kr)}" onclick="speakKr(this.dataset.speak)" title="Nghe phát âm" class="w-7 h-7 rounded-full bg-[#e3efed] text-[#1f5f5b] inline-flex items-center justify-center text-xs shrink-0 hover:opacity-85">🔊</button>
@@ -3022,6 +3065,7 @@ function renderDictView() {
         <tr>
           <th class="p-2.5 text-center">#</th>
           <th class="p-2.5">Bài</th>
+          <th class="p-2.5">Loại từ</th>
           <th class="p-2.5">Tiếng Hàn</th>
           <th class="p-2.5">Nghĩa tiếng Việt</th>
           <th class="p-2.5 hidden md:table-cell">Ví dụ ngữ cảnh</th>
